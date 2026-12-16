@@ -26,13 +26,14 @@ Artifacts originales (públicos):
 
 ## Secciones
 
-Portada · Franja "Ha conversado en" · Artículos destacados (5, todos "Próximamente") · Sobre mí · SOMA · Entrevistas y colaboraciones · El nombre (lámina de la polilla) · Newsletter "Cuaderno de campo" (próximamente) · Apóyame (YouTube y Revolut activos; Patreon, Ko-fi, PayPal, Bitcoin y Monero "Próximamente") · Trabaja conmigo · Contacto · Pie.
+Portada (botón a YouTube) · Franja "Ha conversado en" · Vídeos por temas (9, miniaturas en `videos/`) · Sobre mí · SOMA · Entrevistas (6 visibles, 8 plegadas) · El nombre (lámina de la polilla) · Apóyame (YouTube y Revolut) y Trabaja conmigo · Contacto · Pie.
+
+Criterio: poco texto, frases cortas y YouTube por delante. No se muestran secciones "Próximamente".
 
 ## Pendiente / a revisar
 
 - ~~**Fallo conocido:** `<meta name="description">` con restos de código.~~ Arreglado en `index.html` (14 dic 2026). Sigue en `version-oscura/` (solo referencia).
-- Los artículos todavía no existen (solo título y resumen).
-- Newsletter y varias formas de apoyo marcadas como "Próximamente".
+- Retirados el 16 dic 2026 hasta que existan: artículos, newsletter y Patreon, Ko-fi, PayPal, Bitcoin y Monero. Los textos están en el historial de git (commit anterior al rediseño).
 - Publicada en https://polilladedarwin.com (GitHub Pages; dominio y DNS en Cloudflare). Cada push a `main` actualiza la web.
 - Vista previa al compartir: título, descripción e imagen (`aleix.jpg`) puestos.
 
