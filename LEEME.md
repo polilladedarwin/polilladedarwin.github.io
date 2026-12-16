@@ -33,8 +33,8 @@ Portada · Franja "Ha conversado en" · Artículos destacados (5, todos "Próxim
 - ~~**Fallo conocido:** `<meta name="description">` con restos de código.~~ Arreglado en `index.html` (14 dic 2026). Sigue en `version-oscura/` (solo referencia).
 - Los artículos todavía no existen (solo título y resumen).
 - Newsletter y varias formas de apoyo marcadas como "Próximamente".
-- Decidir dónde se publica (dominio, hosting, GitHub Pages…).
-- Vista previa al compartir: ya hay título y descripción (Open Graph). Falta la imagen (`og:image`), que necesita la dirección definitiva de la web.
+- Publicada en https://polilladedarwin.com (GitHub Pages; dominio y DNS en Cloudflare). Cada push a `main` actualiza la web.
+- Vista previa al compartir: título, descripción e imagen (`aleix.jpg`) puestos.
 
 ## Revisado (14 dic 2026)
 
