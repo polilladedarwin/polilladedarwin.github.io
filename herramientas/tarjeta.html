@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- Plantilla de la imagen para redes (og.jpg, 1200x630). Se captura con Chrome sin ventana. -->
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,400&family=Public+Sans:wght@600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { background: #f4f0e6; color: #1e2a22; font-family: "Source Serif 4", Georgia, serif; display: grid; grid-template-columns: 1fr 400px; align-items: center; gap: 56px; padding: 0 72px; box-sizing: border-box; }
+  .marca { display: flex; align-items: center; gap: 14px; font-family: "Public Sans", sans-serif; font-weight: 600; font-size: 20px; letter-spacing: .2em; text-transform: uppercase; }
+  .marca img { width: 54px; height: 54px; }
+  h1 { font-size: 82px; line-height: .98; margin: 34px 0 22px; font-weight: 600; letter-spacing: -.01em; }
+  p { font-size: 34px; font-style: italic; margin: 0; line-height: 1.25; }
+  p em { color: #b0541f; }
+  .yt { margin-top: 38px; display: inline-flex; align-items: center; gap: 14px; background: #b0541f; color: #fff; font-family: "Public Sans", sans-serif; font-weight: 600; font-size: 22px; letter-spacing: .08em; padding: 14px 22px; }
+  .yt svg { width: 34px; height: 24px; }
+  figure { margin: 0; background: #fbf8f1; border: 1px solid rgba(30,42,34,.16); padding: 14px; box-shadow: 0 22px 44px -26px rgba(30,42,34,.45); }
+  figure img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; filter: grayscale(.25) sepia(.12); }
+</style>
+</head>
+<body>
+  <div>
+    <div class="marca"><img src="../favicon.svg" alt="">La Polilla de Darwin</div>
+    <h1>Aleix<br>Canamasas Font</h1>
+    <p>Biólogo y divulgador. <em>Evolución</em> para entender el amor, el poder y la vida moderna.</p>
+    <div class="yt"><svg viewBox="0 0 24 17"><rect width="24" height="17" rx="4" fill="#fff"/><path d="M9.6 4.6v7.8l6.8-3.9z" fill="#b0541f"/></svg>YouTube · @polilladedarwin</div>
+  </div>
+  <figure><img src="../aleix.jpg" alt=""></figure>
+</body>
+</html>
