@@ -180,7 +180,9 @@ def articulo(p, ctx):
     h.append(f'<nav class="migas" aria-label="Estás en">{migas}</nav>')
     h.append(f'<h1>{marcado(p["titulo"])}</h1>')
     if p['tipo'] == 'video':
-        h.append(f'<p class="datos">{ctx["tema"]} · {ctx["duracion"]} · Vídeo del {ctx["fecha"]}</p>')
+        n = len(lineas_fuentes(p))
+        fuentes = f' · <a href="#fuentes">{n} fuentes</a>' if n > 1 else ''
+        h.append(f'<p class="datos">Por {ctx["autor"]}<br>{ctx["tema"]} · {ctx["duracion"]} · Vídeo del {ctx["fecha"]}{fuentes}</p>')
         h.append(f'<a class="reproductor" href="https://www.youtube.com/watch?v={p["video"]}" data-video="{p["video"]}" data-titulo="{ctx["esc"](p["titulo"])}">'
                  f'{ctx["imagen"]}{ctx["play"]}<span class="oculto">Reproducir el vídeo</span></a>')
         h.append('<p class="datos aviso-yt">Al pulsar, el vídeo se carga desde YouTube, que recibe datos de tu visita. '
@@ -190,7 +192,8 @@ def articulo(p, ctx):
     h.append('<div class="cuerpo">')
     for titulo, texto in apartados(p):
         if titulo:
-            h.append(f'<h2>{marcado(titulo)}</h2>')
+            ancla = ' id="fuentes"' if titulo.lower().startswith('fuentes') else ''
+            h.append(f'<h2{ancla}>{marcado(titulo)}</h2>')
         if titulo.lower().startswith('capítulos'):
             filas = ''.join(
                 f'<li><a href="https://www.youtube.com/watch?v={p["video"]}&amp;t={segundos(t)}s" data-t="{segundos(t)}"><span class="t">{t}</span><span class="n">{marcado(x)}</span>'

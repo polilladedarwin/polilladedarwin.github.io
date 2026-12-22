@@ -502,6 +502,8 @@ def construir(destino=None, hoy=None, borradores=False):
             url = f'{S["web"]}{p["ruta"]}/'
             ctx = {'marcado': marcado, 'esc': esc, 'play': PLAY, 'referencias': referencias, 'dia': dia, 'actualizado': dia(p['actualizado'])}
             if video:
+                oficio = S['seo'][l]['oficio'].split()[0].lower()   # solo «biólogo»: en el móvil cabe en una línea
+                ctx.update(autor=f'<a href="/{RUTA[l]}#sobre-mi" rel="author">{esc(S["persona"]["nombre"])}</a>, {esc(oficio)}')
                 ctx.update(relacionados=bloque_relacionados(p, S, V, T, l, propias), tema=marcado(temas[p['tema']][l]), duracion=duracion(int(p['segundos'])), fecha=dia(p['fecha']),
                            imagen=imagen(f'videos/{p["video"]}', [320, 640], '(max-width: 800px) 100vw, 760px', 640, 360, '', ' fetchpriority="high"'))
             cab = cabeza(S, l, css_pagina, f'{llano(p["titulo"])} | {S["marca"]}', p['descripcion'], url,

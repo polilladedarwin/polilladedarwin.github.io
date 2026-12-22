@@ -1,9 +1,232 @@
 {
+  "10.1002/9781118924396.wbiea1377": {
+    "titulo": "Polygamy (Polygyny, Polyandry)",
+    "anio": 2018,
+    "revista": "The International Encyclopedia of Anthropology",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1002/dev.20358": {
+    "titulo": "Greater intrasex phenotype variability in males than in females is a fundamental aspect of the gender differences in humans",
+    "anio": 2008,
+    "revista": "Developmental Psychobiology",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1002/evan.21777": {
+    "titulo": "Evaluating the self‐domestication hypothesis of human evolution",
+    "anio": 2019,
+    "revista": "Evolutionary Anthropology: Issues, News, and Reviews",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1007/978-3-319-47829-6_423-1": {
+    "titulo": "Promiscuity",
+    "anio": 2017,
+    "revista": "Encyclopedia of Animal Cognition and Behavior",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1007/s10508-008-9380-7": {
+    "titulo": "Sex Differences in Personality Traits and Gender-Related Occupational Preferences across 53 Nations: Testing Evolutionary and Social-Environmental Theories",
+    "anio": 2008,
+    "revista": "Archives of Sexual Behavior",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1007/s10508-021-01945-6": {
+    "titulo": "Sex Differences in Response to Deception Across Mate-Value Traits of Attractiveness, Job Status, and Altruism in Online Dating",
+    "anio": 2021,
+    "revista": "Archives of Sexual Behavior",
+    "comprobado": "2026-12-22",
+    "avisos": [
+      {
+        "tipo": "correction",
+        "doi": "10.1007/s10508-021-02218-y",
+        "anio": 2021
+      }
+    ]
+  },
+  "10.1007/s10508-021-01952-7": {
+    "titulo": "Beautification Is More than Mere Mate Attraction: Extending Evolutionary Perspectives on Female Appearance Enhancement",
+    "anio": 2021,
+    "revista": "Archives of Sexual Behavior",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
   "10.1007/s12052-008-0107-y": {
     "titulo": "Industrial Melanism in the Peppered Moth, Biston betularia: An Excellent Teaching Example of Darwinian Evolution in Action",
     "anio": 2008,
     "revista": "Evolution: Education and Outreach",
     "comprobado": "2026-12-21",
+    "avisos": []
+  },
+  "10.1016/j.cub.2005.01.044": {
+    "titulo": "Monkeys Pay Per View: Adaptive Valuation of Social Images by Rhesus Macaques",
+    "anio": 2005,
+    "revista": "Current Biology",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1016/j.evolhumbehav.2021.09.003": {
+    "titulo": "Sex differences in friendship preferences",
+    "anio": 2022,
+    "revista": "Evolution and Human Behavior",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1016/j.evolhumbehav.2022.07.003": {
+    "titulo": "Human social organization during the Late Pleistocene: Beyond the nomadic-egalitarian model",
+    "anio": 2022,
+    "revista": "Evolution and Human Behavior",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1016/j.paid.2005.11.027": {
+    "titulo": "Sex differences in variance of intelligence across childhood",
+    "anio": 2006,
+    "revista": "Personality and Individual Differences",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1016/j.tics.2011.04.008": {
+    "titulo": "The role of testosterone in social interaction",
+    "anio": 2011,
+    "revista": "Trends in Cognitive Sciences",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1016/s0003-3472(83)80085-2": {
+    "titulo": "Polygyny: Definition and application to human data",
+    "anio": 1983,
+    "revista": "Animal Behaviour",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1017/9781108673044": {
+    "titulo": "Evolutionary Psychology",
+    "anio": 2021,
+    "revista": "",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1017/9781108943543.005": {
+    "titulo": "Male Sexual Attraction Tactics",
+    "anio": 2022,
+    "revista": "The Cambridge Handbook of Evolutionary Perspectives on Sexual Psychology",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1017/9781108943567.006": {
+    "titulo": "Female Intrasexual Competition",
+    "anio": 2022,
+    "revista": "The Cambridge Handbook of Evolutionary Perspectives on Sexual Psychology",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1017/s0140525x00023992": {
+    "titulo": "Sex differences in human mate preferences: Evolutionary hypotheses tested in 37 cultures",
+    "anio": 1989,
+    "revista": "Behavioral and Brain Sciences",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1037/0022-3514.85.3.453": {
+    "titulo": "From Power to Action.",
+    "anio": 2003,
+    "revista": "Journal of Personality and Social Psychology",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1037/0022-3514.95.1.111": {
+    "titulo": "Power and the objectification of social targets.",
+    "anio": 2008,
+    "revista": "Journal of Personality and Social Psychology",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1037/0033-2909.125.3.367": {
+    "titulo": "Gender differences in risk taking: A meta-analysis.",
+    "anio": 1999,
+    "revista": "Psychological Bulletin",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1037/a0013907": {
+    "titulo": "Aggress to impress: Hostility as an evolved context-dependent strategy.",
+    "anio": 2009,
+    "revista": "Journal of Personality and Social Psychology",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1037/a0017364": {
+    "titulo": "Men and things, women and people: A meta-analysis of sex differences in interests.",
+    "anio": 2009,
+    "revista": "Psychological Bulletin",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1037/ebs0000264": {
+    "titulo": "Ugly or weak? Insults target sex-specific cues of mate value.",
+    "anio": 2022,
+    "revista": "Evolutionary Behavioral Sciences",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1073/pnas.1307903110": {
+    "titulo": "Male infanticide leads to social monogamy in primates",
+    "anio": 2013,
+    "revista": "Proceedings of the National Academy of Sciences",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1073/pnas.1401012111": {
+    "titulo": "Evolution of social monogamy in primates is not consistently associated with male infanticide",
+    "anio": 2014,
+    "revista": "Proceedings of the National Academy of Sciences",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1073/pnas.1403165111": {
+    "titulo": "Reply to Lukas and Clutton-Brock: Infanticide still drives primate monogamy",
+    "anio": 2014,
+    "revista": "Proceedings of the National Academy of Sciences",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1073/pnas.1810862116": {
+    "titulo": "The changing career trajectories of new parents in STEM",
+    "anio": 2019,
+    "revista": "Proceedings of the National Academy of Sciences",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1080/10532528.2006.10559837": {
+    "titulo": "Women's Sexual Strategies: The Evolution of Long-Term Bonds and Extrapair Sex",
+    "anio": 2006,
+    "revista": "Annual Review of Sex Research",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1093/acprof:oso/9780199586073.003.0007": {
+    "titulo": "Serial monogamy and clandestine adultery: evolution and consequences of the dual human reproductive strategy",
+    "anio": 2011,
+    "revista": "Applied Evolutionary Psychology",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1093/acprof:oso/9780199916122.001.0001": {
+    "titulo": "The Ancient Hawaiian State",
+    "anio": 2013,
+    "revista": "",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1093/oxfordhb/9780197524718.001.0001": {
+    "titulo": "The Oxford Handbook of Evolutionary Psychology and Romantic Relationships",
+    "anio": 2023,
+    "revista": "",
+    "comprobado": "2026-12-22",
     "avisos": []
   },
   "10.1098/rsbl.2011.1136": {
@@ -13,11 +236,129 @@
     "comprobado": "2026-12-21",
     "avisos": []
   },
+  "10.1101/gr.186684.114": {
+    "titulo": "A recent bottleneck of Y chromosome diversity coincides with a global change in culture",
+    "anio": 2015,
+    "revista": "Genome Research",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
   "10.1111/j.1095-8339.2012.01250.x": {
     "titulo": "‘Good Heavens what insect can suck it’- Charles Darwin, Angraecum sesquipedale and Xanthopan morganii praedicta",
     "anio": 2012,
     "revista": "Botanical Journal of the Linnean Society",
     "comprobado": "2026-12-21",
+    "avisos": []
+  },
+  "10.1111/j.1467-9280.2006.01824.x": {
+    "titulo": "Power and Perspectives Not Taken",
+    "anio": 2006,
+    "revista": "Psychological Science",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1146/annurev-psych-010416-044201": {
+    "titulo": "Survival of the Friendliest:\n                    <i>Homo sapiens</i>\n                    Evolved via Selection for Prosociality",
+    "anio": 2017,
+    "revista": "Annual Review of Psychology",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1177/0265407510386192": {
+    "titulo": "Sex differences in friendship expectations: A                meta-analysis",
+    "anio": 2010,
+    "revista": "Journal of Social and Personal Relationships",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1177/0956797617741719": {
+    "titulo": "The Gender-Equality Paradox in Science, Technology, Engineering, and Mathematics Education",
+    "anio": 2018,
+    "revista": "Psychological Science",
+    "comprobado": "2026-12-22",
+    "avisos": [
+      {
+        "tipo": "correction",
+        "doi": "10.1177/0956797619892892",
+        "anio": 2019
+      }
+    ]
+  },
+  "10.1177/0956797619872762": {
+    "titulo": "Is There a Gender-Equality Paradox in Science, Technology, Engineering, and Math (STEM)? Commentary on the Study by Stoet and Geary (2018)",
+    "anio": 2020,
+    "revista": "Psychological Science",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1177/0956797619892892": {
+    "titulo": "Corrigendum: The Gender-Equality Paradox in Science, Technology, Engineering, and Mathematics Education",
+    "anio": 2019,
+    "revista": "Psychological Science",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1177/0956797620904134": {
+    "titulo": "The Gender-Equality Paradox Is Part of a Bigger Phenomenon: Reply to Richardson and Colleagues (2020)",
+    "anio": 2020,
+    "revista": "Psychological Science",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1177/147470491100900305": {
+    "titulo": "Book Review: The Human That Never Evolved",
+    "anio": 2011,
+    "revista": "Evolutionary Psychology",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1186/1742-9994-10-66": {
+    "titulo": "Promiscuous words",
+    "anio": 2013,
+    "revista": "Frontiers in Zoology",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.1558/isbn.9781845534875": {
+    "titulo": "Uruk: The First City",
+    "anio": 2006,
+    "revista": "",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.2307/3772907": {
+    "titulo": "Standard Cross-Cultural Sample",
+    "anio": 1969,
+    "revista": "Ethnology",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.3389/fevo.2020.00110": {
+    "titulo": "Editorial: What's Love Got to Do With It: The Evolution of Monogamy",
+    "anio": 2020,
+    "revista": "Frontiers in Ecology and Evolution",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.3389/fpsyg.2020.513495": {
+    "titulo": "The Role of Subjective and Objective Social Status in the Generation of Envy",
+    "anio": 2020,
+    "revista": "Frontiers in Psychology",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.4324/9780203888124-9": {
+    "titulo": "The Evolution of Love and Long-Term Bonds",
+    "anio": 2008,
+    "revista": "Social Relationships",
+    "comprobado": "2026-12-22",
+    "avisos": []
+  },
+  "10.4324/9781003086390": {
+    "titulo": "Polygamy",
+    "anio": 2020,
+    "revista": "",
+    "comprobado": "2026-12-22",
     "avisos": []
   }
 }
