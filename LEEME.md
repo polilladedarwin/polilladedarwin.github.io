@@ -35,7 +35,7 @@ Después de cualquier cambio: `python herramientas/comprobar.py`.
 | Orden | Para qué |
 |---|---|
 | `construir.py --ver` | Generar la web y verla en el ordenador |
-| `construir.py --borradores --ver` | Lo mismo con los borradores y el orden de portada propuesto |
+| `construir.py --borradores --ver` | Lo mismo con los borradores |
 | `comprobar.py` | Pruebas: enlaces, privacidad, seguridad, idiomas, accesibilidad, peso, buscadores. Con `--enlaces`, también los externos |
 | `referencias.py` | Comprueba en Crossref que cada DOI existe, es el que toca y no está corregido ni retirado |
 | `estado.py` | Panel de salud: web, dominio, certificado, vídeos, copias |
@@ -52,13 +52,7 @@ Lo que llega a la rama `main` pasa las pruebas en GitHub y, solo si las supera, 
 - **Volver atrás:** `git revert COMMIT` y push. La versión anterior vuelve a pasar las pruebas y se publica.
 - **Cambiar de alojamiento:** la carpeta `publico/` se sube tal cual a cualquier servicio de webs estáticas, y se cambian los registros DNS.
 
-**Primera publicación con este sistema** (una sola vez, con permiso de Aleix). El orden importa: si se sube antes de cambiar el ajuste, la web se queda en blanco.
-1. Guardar una referencia a lo publicado: `git push origin web-publicada-2026-12-18`.
-2. Cambiar GitHub Pages a «GitHub Actions»: `gh api -X PUT repos/polilladedarwin/polilladedarwin.github.io/pages -f build_type=workflow`.
-3. `git switch main`, `git merge --ff-only auditoria-2026-12` y `git push origin main`.
-4. Comprobar con `estado.py`.
-
-Si algo va mal, volver a la versión del 18 de diciembre (GitHub solo deja publicar desde `main`, así que se devuelve ahí su contenido, sin borrar historial):
+Para volver a la versión del 18 de diciembre de 2026, anterior a este sistema (GitHub solo deja publicar desde `main`, así que se devuelve ahí su contenido, sin borrar historial):
 ```
 git switch main
 git read-tree -u --reset web-publicada-2026-12-18
