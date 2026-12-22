@@ -1,0 +1,336 @@
+{
+  "franja": [
+    {
+      "nombre": "Claudia Nicolasa",
+      "enlace": "https://www.youtube.com/watch?v=I5nobZaFVL8"
+    },
+    {
+      "nombre": "Las Cosas Como Son",
+      "enlace": "https://www.youtube.com/watch?v=luWFZ4HklRk"
+    },
+    {
+      "nombre": "Red Pill Podcast",
+      "enlace": "https://www.youtube.com/live/r2gLj1LNYqU"
+    },
+    {
+      "nombre": "Zoom Out Podcast",
+      "enlace": "https://www.youtube.com/watch?v=fD28DA63wjY"
+    }
+  ],
+  "soma": [
+    {
+      "tipo": "debate",
+      "titulo": {
+        "es": "Un marxista contra 5 libertarios",
+        "ca": "Un marxista contra 5 llibertaris",
+        "en": "One Marxist vs. five libertarians"
+      },
+      "detalle": {
+        "es": "Con Santiago Armesilla",
+        "ca": "Amb Santiago Armesilla",
+        "en": "With Santiago Armesilla"
+      },
+      "enlace": "https://www.youtube.com/watch?v=bVz9KoMUSQ4"
+    },
+    {
+      "tipo": "debate",
+      "titulo": {
+        "es": "Un psicólogo contra 5 red pillers",
+        "ca": "Un psicòleg contra 5 red pillers",
+        "en": "One psychologist vs. five red pillers"
+      },
+      "detalle": {
+        "es": "Con Daniel Tejedor",
+        "ca": "Amb Daniel Tejedor",
+        "en": "With Daniel Tejedor"
+      },
+      "enlace": "https://www.youtube.com/watch?v=cSNIxpQmqwM"
+    },
+    {
+      "tipo": "debate",
+      "titulo": {
+        "es": "Un progresista contra 5 antiimpuestos",
+        "ca": "Un progressista contra 5 antiimpostos",
+        "en": "One progressive vs. five anti-tax advocates"
+      },
+      "detalle": {
+        "es": "Con Eduardo Garzón",
+        "ca": "Amb Eduardo Garzón",
+        "en": "With Eduardo Garzón"
+      },
+      "enlace": "https://www.youtube.com/watch?v=WP-bIiH9dy8"
+    },
+    {
+      "fecha": "2025-08",
+      "titulo": {
+        "es": "¿Somos la última generación? Moral, drogas y anarquía",
+        "ca": "Som l'última generació? Moral, drogues i anarquia",
+        "en": "Are we the last generation? Morality, drugs and anarchy"
+      },
+      "detalle": {
+        "es": "Entrevista a Aleix Canamasas",
+        "ca": "Entrevista a l'Aleix Canamasas",
+        "en": "Interview with Aleix Canamasas"
+      },
+      "enlace": "https://www.youtube.com/watch?v=rXNq-91r5ZU"
+    }
+  ],
+  "invitado": [
+    {
+      "programa": "Claudia Nicolasa",
+      "fechas": [
+        "2025-04"
+      ],
+      "tema": {
+        "es": "En la mente de un biólogo antropólogo: los secretos del ser humano",
+        "ca": "Dins la ment d'un biòleg antropòleg: els secrets de l'ésser humà",
+        "en": "Inside the mind of a biological anthropologist: the secrets of human beings"
+      },
+      "enlaces": [
+        "https://www.youtube.com/watch?v=I5nobZaFVL8"
+      ],
+      "destacada": true
+    },
+    {
+      "programa": "Zoom Out Podcast",
+      "fechas": [
+        "2024-06"
+      ],
+      "tema": {
+        "es": "Biología evolutiva, reproducción y relaciones modernas",
+        "ca": "Biologia evolutiva, reproducció i relacions modernes",
+        "en": "Evolutionary biology, reproduction and modern relationships"
+      },
+      "enlaces": [
+        "https://www.youtube.com/watch?v=fD28DA63wjY"
+      ],
+      "destacada": true
+    },
+    {
+      "programa": "Red Pill Podcast",
+      "fechas": [
+        "2024-05"
+      ],
+      "tema": {
+        "es": "Biología en la reproducción humana",
+        "ca": "Biologia en la reproducció humana",
+        "en": "The biology of human reproduction"
+      },
+      "enlaces": [
+        "https://www.youtube.com/live/r2gLj1LNYqU"
+      ],
+      "destacada": true
+    },
+    {
+      "programa": "Las Cosas Como Son",
+      "fechas": [
+        "2024-10",
+        "2025-05"
+      ],
+      "tema": {
+        "es": "1. Debate sobre relaciones modernas, con VilaDixit · 2. Estándares de belleza",
+        "ca": "1. Debat sobre relacions modernes, amb VilaDixit · 2. Estàndards de bellesa",
+        "en": "1. Debate on modern relationships, with VilaDixit · 2. Beauty standards"
+      },
+      "enlaces": [
+        "https://www.youtube.com/live/8hq-E452uR8",
+        "https://www.youtube.com/watch?v=luWFZ4HklRk"
+      ],
+      "destacada": true
+    },
+    {
+      "programa": "La Entropía de Valen",
+      "fechas": [
+        "2024-03"
+      ],
+      "tema": {
+        "es": "La Prole de Darwin: alimentación, arte y sociedad",
+        "ca": "La Prole de Darwin: alimentació, art i societat",
+        "en": "La Prole de Darwin: food, art and society"
+      },
+      "enlaces": [
+        "https://www.youtube.com/watch?v=tpzhrpqMxuQ"
+      ],
+      "destacada": true
+    },
+    {
+      "programa": "Psico Vlog",
+      "fechas": [
+        "2023-04"
+      ],
+      "tema": {
+        "es": "Evolución humana y revolución sexual",
+        "ca": "Evolució humana i revolució sexual",
+        "en": "Human evolution and the sexual revolution"
+      },
+      "enlaces": [
+        "https://www.youtube.com/live/8ikhD7Hxnuk"
+      ],
+      "destacada": true
+    },
+    {
+      "programa": "VilaDixit",
+      "fechas": [
+        "2022-12"
+      ],
+      "tema": {
+        "es": "¿Cómo interaccionan hombres y mujeres desde la ciencia? Con Carlos Argaber y Daniel Tejedor",
+        "ca": "Com interaccionen homes i dones des de la ciència? Amb Carlos Argaber i Daniel Tejedor",
+        "en": "How do men and women interact, according to science? With Carlos Argaber and Daniel Tejedor"
+      },
+      "enlaces": [
+        "https://www.youtube.com/live/AIbhzV6Znvo"
+      ]
+    },
+    {
+      "programa": "Proyecto Despegue",
+      "fechas": [
+        "2025-03"
+      ],
+      "tema": {
+        "es": "Cómo funciona el ser humano según la biología y la antropología",
+        "ca": "Com funciona l’ésser humà segons la biologia i l’antropologia",
+        "en": "How human beings work, according to biology and anthropology"
+      },
+      "enlaces": [
+        "https://www.youtube.com/watch?v=n6lI3GG1Tyw"
+      ]
+    },
+    {
+      "programa": "Domingo Se Sale",
+      "fechas": [
+        "2023-06"
+      ],
+      "tema": {
+        "es": "Temporada 1, episodio 31",
+        "ca": "Temporada 1, episodi 31",
+        "en": "Season 1, episode 31"
+      },
+      "enlaces": [
+        "https://www.youtube.com/watch?v=1gjHNxH6awA"
+      ]
+    },
+    {
+      "programa": "Batalla Interna",
+      "fechas": [
+        "2025-05",
+        "2026-01"
+      ],
+      "tema": {
+        "es": "1. La seducción desde la biología · 2. Comportamiento humano y atracción",
+        "ca": "1. La seducció des de la biologia · 2. Comportament humà i atracció",
+        "en": "1. Seduction through biology · 2. Human behaviour and attraction"
+      },
+      "enlaces": [
+        "https://www.youtube.com/watch?v=dvCdZXoEMZ8",
+        "https://www.youtube.com/watch?v=whOaZFPxdSg"
+      ]
+    },
+    {
+      "programa": "Slowsoncast",
+      "fechas": [
+        "2025-03"
+      ],
+      "tema": {
+        "es": "¿La testosterona hace agresivo al hombre?",
+        "ca": "La testosterona fa agressiu l'home?",
+        "en": "Does testosterone really make men aggressive?"
+      },
+      "enlaces": [
+        "https://www.youtube.com/watch?v=US41Qf7g3oI"
+      ]
+    },
+    {
+      "programa": "Lengua, con Jorge Velázquez",
+      "fechas": [
+        "2024-07"
+      ],
+      "tema": {
+        "es": "La evolución humana y nuestra naturaleza social",
+        "ca": "L'evolució humana i la nostra naturalesa social",
+        "en": "Human evolution and our social nature"
+      },
+      "enlaces": [
+        "https://open.spotify.com/episode/34el9fstnFEc4gKAPomAey"
+      ]
+    },
+    {
+      "programa": "La Jungla Política",
+      "fechas": [
+        "2024-05"
+      ],
+      "tema": {
+        "es": "Rubén Gisbert se adentra en la partitocracia",
+        "ca": "Rubén Gisbert s'endinsa en la partitocràcia",
+        "en": "Rubén Gisbert takes on partyocracy"
+      },
+      "enlaces": [
+        "https://open.spotify.com/episode/2MNIllC8LTwaxrEAe5HKCF"
+      ]
+    },
+    {
+      "programa": "La Voz del Norte",
+      "fechas": [
+        "2024-08"
+      ],
+      "tema": {
+        "es": "Relaciones humanas, selección de pareja y comportamiento social",
+        "ca": "Relacions humanes, selecció de parella i comportament social",
+        "en": "Human relationships, mate choice and social behaviour"
+      },
+      "enlaces": [
+        "https://www.youtube.com/watch?v=O2iT8gLUR8U"
+      ]
+    }
+  ],
+  "conversaciones": [
+    {
+      "nombre": "Santiago Armesilla",
+      "enlace": "https://www.youtube.com/watch?v=nuoqayea2zA"
+    },
+    {
+      "nombre": "Sílvia Orriols",
+      "enlace": "https://www.youtube.com/watch?v=6xvjnQhVLrQ"
+    },
+    {
+      "nombre": "Mario de Wonder",
+      "enlace": "https://www.youtube.com/watch?v=JpOttnF19LM"
+    },
+    {
+      "nombre": "Andrés Caramés",
+      "enlace": "https://www.youtube.com/watch?v=sl3fdcgJ-kc"
+    },
+    {
+      "nombre": "Eduardo Garzón",
+      "enlace": "https://www.youtube.com/watch?v=WP-bIiH9dy8"
+    },
+    {
+      "nombre": "Aníbal Bueno",
+      "enlace": "https://www.youtube.com/watch?v=9_KV9CT3hfs"
+    },
+    {
+      "nombre": "Miquel Llorente",
+      "enlace": "https://www.youtube.com/watch?v=rNryk4v4Myo"
+    },
+    {
+      "nombre": "Gemma Marfany",
+      "enlace": "https://www.youtube.com/watch?v=vRhw1RE5scQ"
+    },
+    {
+      "nombre": "Ambrosio García Leal",
+      "enlace": "https://www.youtube.com/watch?v=t6CjxKB7xZU"
+    },
+    {
+      "nombre": "Francisco Lozano",
+      "enlace": "https://www.youtube.com/watch?v=I5gF-ZFBFu4"
+    },
+    {
+      "nombre": "Marta Barrio",
+      "enlace": "https://www.youtube.com/watch?v=3b1ph2bnjgw"
+    },
+    {
+      "nombre": "Rubén Gisbert",
+      "enlace": "https://www.youtube.com/watch?v=uoyIJTMVOdg"
+    }
+  ]
+}

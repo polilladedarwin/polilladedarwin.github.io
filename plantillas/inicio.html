@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="{{v idioma}}">
+<head>
+{{b cabeza}}
+</head>
+<body>
+{{b simbolos}}
+
+<header class="cabecera">
+  <div class="envoltorio">
+    <a class="marca" href="#inicio" aria-label="{{a brand.aria}}">
+      <svg aria-hidden="true"><use href="#emblema"/></svg>
+      <span>La Polilla<br>de Darwin</span>
+    </a>
+    <div class="cabecera-derecha">
+      <nav class="principal" aria-label="{{a nav.aria}}">
+        <ul class="menu">
+          <li><a href="#videos">{{t nav.videos}}</a></li>
+          <li><a href="#sobre-mi">{{t nav.sobre}}</a></li>
+          <li><a href="#soma">{{t nav.soma}}</a></li>
+          <li><a href="#charlas">{{t nav.charlas}}</a></li>
+          <li><a href="#apoyame">{{t nav.apoyo}}</a></li>
+          <li><a href="#contacto">{{t nav.contacto}}</a></li>
+        </ul>
+      </nav>
+      <a class="boton yt yt-cabecera" href="{{v canal}}" target="_blank" rel="noopener">{{b play}}<span class="yt-texto">YouTube</span></a>
+      {{b idiomas}}
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <section class="portada">
+    <div class="envoltorio">
+      <figure class="portada-foto">
+        <span class="lamina-num">{{t plate.cero}}</span>
+        {{b retrato}}
+        <figcaption class="etiqueta-especimen"><em>Homo sapiens</em> Linnaeus, 1758<span>{{v nombre}} · {{v ciudad}}</span></figcaption>
+      </figure>
+      <div class="portada-texto">
+        <span class="etiqueta acento">{{t hero.kicker}}</span>
+        <h1><span>Aleix</span> <span>Canamasas</span> <span>Font</span></h1>
+        <p class="lema-portada">{{t hero.title}}</p>
+        <p class="entradilla">{{t hero.lead}}</p>
+        <div class="acciones">
+          <a class="boton yt" href="{{v canal}}" target="_blank" rel="noopener">{{b play}}<span>{{t hero.cta.yt}}</span></a>
+          <a class="boton secundario" href="#charlas">{{t hero.cta.int}}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="franja">
+    <div class="envoltorio">
+      <span class="etiqueta">{{t feat.label}}</span>
+      <ul>
+        {{b franja}}
+      </ul>
+    </div>
+  </div>
+
+  <section class="seccion" id="videos">
+    <div class="envoltorio">
+      <div class="seccion-cabecera">
+        <div>
+          <span class="etiqueta acento">{{t vid.eyebrow}}</span>
+          <h2>{{t vid.title}}</h2>
+        </div>
+        <p>{{t vid.intro}}</p>
+      </div>
+      <div class="temas">
+        {{b temas}}
+      </div>
+      <div class="invitacion canal">
+        <p>{{t vid.more}} <a href="{{v canal}}" target="_blank" rel="noopener">{{v canal_usuario}}</a></p>
+        <a class="boton yt" href="{{v canal}}?sub_confirmation=1" target="_blank" rel="noopener">{{b play}}<span>{{t vid.sub}}</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="sobre-mi">
+    <div class="envoltorio">
+      <div class="sobre">
+        <figure class="retrato">{{b retrato_sobre}}</figure>
+        <div class="bio">
+          <div class="seccion-cabecera"><h2>{{t about.title}}</h2></div>
+          <p class="resumen">{{t about.short}}</p>
+          <dl class="ficha">
+            <dt>{{t f.esp}}</dt><dd>{{t f.esp.d}}</dd>
+            <dt>{{t f.form}}</dt><dd>{{t f.form.d}}</dd>
+            <dt>{{t f.proj}}</dt><dd>{{t f.proj.d}}</dd>
+            <dt>{{t f.base}}</dt><dd>{{v ciudad}}</dd>
+          </dl>
+          <blockquote class="filosofia">{{t about.quote}}</blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="soma">
+    <div class="envoltorio">
+      <div class="soma-cabecera">
+        <div>
+          <span class="etiqueta acento">{{t soma.eyebrow}}</span>
+          <h2 class="soma-titulo">SOMA</h2>
+        </div>
+        <div class="soma-texto">
+          <p class="soma-lead">{{t soma.lead}}</p>
+          <p>{{t soma.p}}</p>
+          <a class="boton secundario" href="https://www.youtube.com/@SOMAprograma" target="_blank" rel="noopener">{{t soma.btn}} {{b flecha}}</a>
+        </div>
+      </div>
+      <h3 class="subtitulo">{{t g.prod}}</h3>
+      <ul class="invitados">
+        {{b soma}}
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion" id="charlas">
+    <div class="envoltorio">
+      <div class="seccion-cabecera">
+        <div>
+          <span class="etiqueta">{{t ch.eyebrow}}</span>
+          <h2>{{t ch.title}}</h2>
+        </div>
+        <p>{{t ch.intro}}</p>
+      </div>
+      <ul class="invitados tres">
+        {{b invitado_destacado}}
+      </ul>
+      <details class="mas">
+        <summary>{{b mas_entrevistas}}</summary>
+        <ul class="invitados">
+          {{b invitado_resto}}
+        </ul>
+      </details>
+      <div class="colaboraciones">
+        <div>
+          <h3 class="subtitulo">{{t g.collab}}</h3>
+        </div>
+        <ul>
+          {{b conversaciones}}
+        </ul>
+      </div>
+      <div class="invitacion">
+        <p>{{t inv.p}}</p>
+        <a class="boton" href="#contacto">{{t inv.btn}}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="el-nombre">
+    <div class="envoltorio nombre">
+      <figure class="lamina">
+        <div class="lamina-cabecera">
+          <span class="etiqueta">{{t plate.label}}</span>
+          <span class="latin">Biston betularia (Linnaeus, 1758)</span>
+        </div>
+        <div class="lienzo">
+          <canvas id="polilla" role="img" aria-label="{{a plate.aria.typica}}" data-typica="{{a plate.aria.typica}}" data-carbonaria="{{a plate.aria.carbonaria}}"></canvas>
+        </div>
+        <div class="lamina-pie">
+          <div class="conmutador" role="group" aria-label="{{a plate.toggle}}">
+            <button type="button" data-forma="typica" aria-pressed="true">1848 · typica</button>
+            <button type="button" data-forma="carbonaria" aria-pressed="false">1895 · carbonaria</button>
+          </div>
+          <div aria-live="polite">
+            <p class="leyenda" data-leyenda="typica">{{t plate.typica}}</p>
+            <p class="leyenda" data-leyenda="carbonaria" hidden>{{t plate.carbonaria}}</p>
+          </div>
+        </div>
+      </figure>
+      <div>
+        <span class="etiqueta">{{t why.eyebrow}}</span>
+        <h2>{{t why.title}}</h2>
+        <p>{{t why.p1}}</p>
+        <p>{{t why.p2}}</p>
+        <p class="nota">{{t why.otra}}</p>
+        <p class="nota">{{t why.fuentes}}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="apoyame">
+    <div class="envoltorio">
+      <div class="seccion-cabecera">
+        <div>
+          <span class="etiqueta acento">{{t sup.eyebrow}}</span>
+          <h2>{{t sup.title}}</h2>
+        </div>
+        <p>{{t sup.intro}}</p>
+      </div>
+      <h3 class="subtitulo">{{t sup.g.don}}</h3>
+      <ul class="invitados dos">
+        <li class="invitado">
+          <h3>{{t ytm.t}}</h3>
+          <p class="tema">{{t ytm.d}}</p>
+          <a class="ver" href="{{v canal}}/join" target="_blank" rel="noopener">{{t sup.go}}<span class="oculto">: {{t ytm.t}}</span> {{b flecha}}</a>
+        </li>
+        <li class="invitado">
+          <h3>Revolut</h3>
+          <p class="tema">{{t revolut.d}}</p>
+          <a class="ver" href="https://revolut.me/polilladedarwin" target="_blank" rel="noopener">{{t sup.go}}<span class="oculto">: Revolut</span> {{b flecha}}</a>
+        </li>
+      </ul>
+      <div class="servicios">
+        <h3 class="subtitulo">{{t sup.g.serv}}</h3>
+        <ul class="invitados tres">
+          <li class="invitado">
+            <h3>{{t serv1.t}}</h3>
+            <p class="tema">{{t serv1.d}}</p>
+            <a class="ver" href="#contacto">{{t serv.btn}}<span class="oculto">: {{t serv1.t}}</span> <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="invitado">
+            <h3>{{t serv2.t}}</h3>
+            <p class="tema">{{t serv2.d}}</p>
+            <a class="ver" href="#contacto">{{t serv.btn}}<span class="oculto">: {{t serv2.t}}</span> <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="invitado">
+            <h3>{{t serv3.t}}</h3>
+            <p class="tema">{{t serv3.d}}</p>
+            <a class="ver" href="#contacto">{{t serv.btn}}<span class="oculto">: {{t serv3.t}}</span> <span aria-hidden="true">→</span></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="contacto">
+    <div class="envoltorio">
+      <div class="seccion-cabecera">
+        <div>
+          <span class="etiqueta">{{t ct.eyebrow}}</span>
+          <h2>{{t ct.title}}</h2>
+        </div>
+        <p>{{t ct.intro}}</p>
+      </div>
+      <div class="contacto">
+        <div class="correo">
+          <span class="etiqueta">{{t ct.write}}</span>
+          <a class="direccion" href="mailto:{{v correo}}">{{v correo}}</a>
+          <p class="nota">{{t ct.guia}}</p>
+          <div class="acciones">
+            <button class="boton secundario" type="button" id="copiar-correo" data-correo="{{v correo}}" data-ok="{{a ct.copied}}" data-fallo="{{a ct.fail}}">{{t ct.copy}}</button>
+          </div>
+          <p class="aviso" id="aviso-copia" aria-live="polite"></p>
+        </div>
+        <div>
+          <span class="etiqueta">{{t ct.follow}}</span>
+          <ul class="redes">
+            {{b redes}}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="envoltorio">
+    <svg class="emblema" aria-hidden="true"><use href="#emblema"/></svg>
+    <p class="lema">{{t ft.lema}}</p>
+    <p class="pie-yt"><a class="boton yt" href="{{v canal}}" target="_blank" rel="noopener">{{b play}}<span>{{t hero.cta.yt}}</span></a></p>
+    <div class="base">
+      <span class="etiqueta">© {{v marca}} · {{v nombre}}</span>{{b pie}}
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# La Polilla de Darwin · Aleix Canamasas Font
+# Todo el contenido público se puede leer, citar y enlazar, también desde asistentes de IA.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://polilladedarwin.com/sitemap.xml

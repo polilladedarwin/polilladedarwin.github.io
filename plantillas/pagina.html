@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="{{v idioma}}">
+<head>
+{{b cabeza}}
+</head>
+<body>
+{{b simbolos}}
+
+<header class="cabecera">
+  <div class="envoltorio">
+    <a class="marca" href="/{{v ruta_idioma}}" aria-label="{{a brand.aria}}">
+      <svg aria-hidden="true"><use href="#emblema"/></svg>
+      <span>La Polilla<br>de Darwin</span>
+    </a>
+    <a class="boton yt yt-cabecera" href="{{v canal}}" target="_blank" rel="noopener">{{b play}}<span class="yt-texto">YouTube</span></a>
+  </div>
+</header>
+
+<main class="articulo envoltorio">
+{{b articulo}}
+</main>
+
+<footer class="pie">
+  <div class="envoltorio">
+    <svg class="emblema" aria-hidden="true"><use href="#emblema"/></svg>
+    <p class="lema">{{t ft.lema}}</p>
+    <div class="base">
+      <span class="etiqueta">© {{v marca}} · {{v nombre}}</span>{{b pie}}
+    </div>
+  </div>
+</footer>
+</body>
+</html>

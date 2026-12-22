@@ -1,0 +1,442 @@
+{
+  "nav.aria": {
+    "es": "Principal",
+    "ca": "Principal",
+    "en": "Main"
+  },
+  "nav.sobre": {
+    "es": "Sobre mí",
+    "ca": "Sobre mi",
+    "en": "About"
+  },
+  "nav.charlas": {
+    "es": "Entrevistas",
+    "ca": "Entrevistes",
+    "en": "Interviews"
+  },
+  "nav.contacto": {
+    "es": "Contacto",
+    "ca": "Contacte",
+    "en": "Contact"
+  },
+  "brand.aria": {
+    "es": "La Polilla de Darwin, inicio",
+    "ca": "La Polilla de Darwin, inici",
+    "en": "La Polilla de Darwin, home"
+  },
+  "hero.title": {
+    "es": "Comprender *nuestra evolución* para entender el presente.",
+    "ca": "Comprendre *la nostra evolució* per entendre el present.",
+    "en": "Understanding *our evolution* to make sense of the present."
+  },
+  "hero.lead": {
+    "es": "En **La Polilla de Darwin** uso la biología y la evolución para entender **el amor, el poder y la vida moderna**. En vídeo y sin dogmas.",
+    "ca": "A **La Polilla de Darwin** faig servir la biologia i l’evolució per entendre **l’amor, el poder i la vida moderna**. En vídeo i sense dogmes.",
+    "en": "On **La Polilla de Darwin** I use biology and evolution to understand **love, power and modern life**. On video (in Spanish), without dogma."
+  },
+  "plate.label": {
+    "es": "Lám. I",
+    "ca": "Làm. I",
+    "en": "Plate I"
+  },
+  "plate.toggle": {
+    "es": "Forma de la polilla",
+    "ca": "Forma de l'arna",
+    "en": "Moth form"
+  },
+  "plate.typica": {
+    "es": "**1848** Sobre la corteza clara de los abedules, la forma moteada pasa casi desapercibida para los pájaros.",
+    "ca": "**1848** Sobre l'escorça clara dels bedolls, la forma clapejada passa gairebé desapercebuda per als ocells.",
+    "en": "**1848** On the pale bark of birch trees, the speckled form is almost invisible to birds."
+  },
+  "plate.carbonaria": {
+    "es": "**1895** El hollín ennegreció los troncos. En Mánchester, casi todas las polillas eran ya de la forma oscura.",
+    "ca": "**1895** El sutge va ennegrir els troncs. A Manchester, gairebé totes les arnes ja eren de la forma fosca.",
+    "en": "**1895** Soot blackened the trunks. In Manchester, almost every moth was now of the dark form."
+  },
+  "plate.aria.typica": {
+    "es": "Grabado de una polilla moteada sobre corteza de abedul",
+    "ca": "Gravat d'una arna clapejada sobre escorça de bedoll",
+    "en": "Engraving of a peppered moth on birch bark"
+  },
+  "plate.aria.carbonaria": {
+    "es": "Grabado de una polilla oscura sobre corteza ennegrecida por el hollín",
+    "ca": "Gravat d'una arna fosca sobre escorça ennegrida pel sutge",
+    "en": "Engraving of a dark moth on soot-blackened bark"
+  },
+  "about.title": {
+    "es": "Sobre mí",
+    "ca": "Sobre mi",
+    "en": "About me"
+  },
+  "about.alt": {
+    "es": "Retrato de Aleix Canamasas Font",
+    "ca": "Retrat d'Aleix Canamasas Font",
+    "en": "Portrait of Aleix Canamasas Font"
+  },
+  "about.quote": {
+    "es": "La ciencia no debería servir para reforzar nuestras creencias, sino para ponerlas a prueba.",
+    "ca": "La ciència no hauria de servir per reforçar les nostres creences, sinó per posar-les a prova.",
+    "en": "Science shouldn't reinforce our beliefs; it should put them to the test."
+  },
+  "f.esp": {
+    "es": "Especialidad",
+    "ca": "Especialitat",
+    "en": "Specialism"
+  },
+  "f.esp.d": {
+    "es": "Antropología biológica y psicología evolucionista",
+    "ca": "Antropologia biològica i psicologia evolucionista",
+    "en": "Biological anthropology and evolutionary psychology"
+  },
+  "f.form": {
+    "es": "Formación",
+    "ca": "Formació",
+    "en": "Education"
+  },
+  "f.form.d": {
+    "es": "Biología (UVic) · Máster en Antropología Biológica (UB y UAB)",
+    "ca": "Biologia (UVic) · Màster en Antropologia Biològica (UB i UAB)",
+    "en": "Biology (UVic) · Master’s in Biological Anthropology (UB and UAB)"
+  },
+  "f.proj": {
+    "es": "Proyectos",
+    "ca": "Projectes",
+    "en": "Projects"
+  },
+  "f.proj.d": {
+    "es": "La Polilla de Darwin (creador) · [SOMA](#soma) (cofundador)",
+    "ca": "La Polilla de Darwin (creador) · [SOMA](#soma) (cofundador)",
+    "en": "La Polilla de Darwin (creator) · [SOMA](#soma) (co-founder)"
+  },
+  "f.base": {
+    "es": "Desde",
+    "ca": "Des de",
+    "en": "Based in"
+  },
+  "ch.eyebrow": {
+    "es": "Registro",
+    "ca": "Registre",
+    "en": "Record"
+  },
+  "ch.title": {
+    "es": "Entrevistas",
+    "ca": "Entrevistes",
+    "en": "Interviews"
+  },
+  "ch.intro": {
+    "es": "Podcasts donde me han invitado.",
+    "ca": "Pòdcasts on m’han convidat.",
+    "en": "Podcasts I have been a guest on."
+  },
+  "inv.p": {
+    "es": "¿Preparas un podcast, una entrevista o un debate? Hablemos.",
+    "ca": "Prepares un pòdcast, una entrevista o un debat? Parlem-ne.",
+    "en": "Planning a podcast, an interview or a debate? Let's talk."
+  },
+  "inv.btn": {
+    "es": "Proponer una colaboración",
+    "ca": "Proposar una col·laboració",
+    "en": "Propose a collaboration"
+  },
+  "ct.eyebrow": {
+    "es": "Correspondencia",
+    "ca": "Correspondència",
+    "en": "Correspondence"
+  },
+  "ct.title": {
+    "es": "Contacto",
+    "ca": "Contacte",
+    "en": "Contact"
+  },
+  "ct.intro": {
+    "es": "Entrevistas, debates, charlas o preguntas.",
+    "ca": "Entrevistes, debats, xerrades o preguntes.",
+    "en": "Interviews, debates, talks or questions."
+  },
+  "ct.write": {
+    "es": "Escríbeme",
+    "ca": "Escriu-me",
+    "en": "Write to me"
+  },
+  "ct.copy": {
+    "es": "Copiar dirección",
+    "ca": "Copiar l'adreça",
+    "en": "Copy address"
+  },
+  "ct.copied": {
+    "es": "Dirección copiada.",
+    "ca": "Adreça copiada.",
+    "en": "Address copied."
+  },
+  "ct.fail": {
+    "es": "No se ha podido copiar. La dirección es",
+    "ca": "No s'ha pogut copiar. L'adreça és",
+    "en": "Couldn't copy. The address is"
+  },
+  "ct.follow": {
+    "es": "Sígueme",
+    "ca": "Segueix-me",
+    "en": "Follow me"
+  },
+  "ft.lema": {
+    "es": "Ciencia para ser libre.",
+    "ca": "Ciència per ser lliure.",
+    "en": "Science to be free."
+  },
+  "hero.kicker": {
+    "es": "Biólogo · Antropología biológica · Psicología evolucionista",
+    "ca": "Biòleg · Antropologia biològica · Psicologia evolucionista",
+    "en": "Biologist · Biological anthropology · Evolutionary psychology"
+  },
+  "hero.cta.int": {
+    "es": "Ver entrevistas",
+    "ca": "Veure entrevistes",
+    "en": "Watch the interviews"
+  },
+  "feat.label": {
+    "es": "Me han entrevistado en",
+    "ca": "M’han entrevistat a",
+    "en": "Featured on"
+  },
+  "why.eyebrow": {
+    "es": "El nombre",
+    "ca": "El nom",
+    "en": "The name"
+  },
+  "why.title": {
+    "es": "¿Por qué una polilla?",
+    "ca": "Per què una arna?",
+    "en": "Why a moth?"
+  },
+  "why.p1": {
+    "es": "El hollín de la Inglaterra industrial oscureció los árboles. En pocas décadas, la polilla moteada pasó de **clara a casi negra**: los pájaros cazaban a las que más destacaban.",
+    "ca": "El sutge de l’Anglaterra industrial va enfosquir els arbres. En poques dècades, l’arna clapejada va passar de **clara a gairebé negra**: els ocells caçaven les que més destacaven.",
+    "en": "Soot from industrial England darkened the trees. Within decades, the peppered moth went from **pale to almost black**: birds caught the ones that stood out."
+  },
+  "why.p2": {
+    "es": "Es **selección natural en directo**. Pulsa los botones y compruébalo.",
+    "ca": "És **selecció natural en directe**. Prem els botons i comprova-ho.",
+    "en": "It is **natural selection in action**. Press the buttons and see for yourself."
+  },
+  "g.collab": {
+    "es": "He conversado con",
+    "ca": "He conversat amb",
+    "en": "I have talked with"
+  },
+  "watch": {
+    "es": "Ver episodio",
+    "ca": "Veure l'episodi",
+    "en": "Watch episode"
+  },
+  "listen": {
+    "es": "Escuchar en Spotify",
+    "ca": "Escoltar a Spotify",
+    "en": "Listen on Spotify"
+  },
+  "v1": {
+    "es": "Ver vídeo 1",
+    "ca": "Veure vídeo 1",
+    "en": "Watch video 1"
+  },
+  "v2": {
+    "es": "Ver vídeo 2",
+    "ca": "Veure vídeo 2",
+    "en": "Watch video 2"
+  },
+  "g.prod": {
+    "es": "Programas destacados",
+    "ca": "Programes destacats",
+    "en": "Featured shows"
+  },
+  "type.debate": {
+    "es": "Debate",
+    "ca": "Debat",
+    "en": "Debate"
+  },
+  "nav.soma": {
+    "es": "SOMA",
+    "ca": "SOMA",
+    "en": "SOMA"
+  },
+  "soma.eyebrow": {
+    "es": "Proyecto propio",
+    "ca": "Projecte propi",
+    "en": "My own project"
+  },
+  "soma.lead": {
+    "es": "Entrevistas y debates de uno contra cinco sobre ciencia, política y sociedad.",
+    "ca": "Entrevistes i debats d’un contra cinc sobre ciència, política i societat.",
+    "en": "Interviews and one-versus-five debates on science, politics and society."
+  },
+  "soma.p": {
+    "es": "Soy cofundador: ideo, organizo y produzco los programas.",
+    "ca": "En soc cofundador: ideo, organitzo i produeixo els programes.",
+    "en": "I am a co-founder: I devise, organise and produce the shows."
+  },
+  "soma.btn": {
+    "es": "Ver el canal de SOMA",
+    "ca": "Veure el canal de SOMA",
+    "en": "Watch SOMA on YouTube"
+  },
+  "nav.apoyo": {
+    "es": "Apóyame",
+    "ca": "Suport",
+    "en": "Support"
+  },
+  "sup.eyebrow": {
+    "es": "Apóyame",
+    "ca": "Dona'm suport",
+    "en": "Support me"
+  },
+  "sup.title": {
+    "es": "Apoya el proyecto",
+    "ca": "Dona suport al projecte",
+    "en": "Support the project"
+  },
+  "sup.intro": {
+    "es": "Divulgación independiente. Tu apoyo la mantiene.",
+    "ca": "Divulgació independent. El teu suport la manté.",
+    "en": "Independent science communication, kept going by your support."
+  },
+  "sup.g.don": {
+    "es": "Apoyo directo",
+    "ca": "Suport directe",
+    "en": "Direct support"
+  },
+  "ytm.d": {
+    "es": "Hazte miembro del canal.",
+    "ca": "Fes-te membre del canal.",
+    "en": "Become a channel member."
+  },
+  "sup.go": {
+    "es": "Apoyar",
+    "ca": "Donar suport",
+    "en": "Support"
+  },
+  "sup.g.serv": {
+    "es": "Trabaja conmigo",
+    "ca": "Treballa amb mi",
+    "en": "Work with me"
+  },
+  "serv1.t": {
+    "es": "Conferencias y charlas",
+    "ca": "Conferències i xerrades",
+    "en": "Lectures and talks"
+  },
+  "serv1.d": {
+    "es": "Centros educativos, empresas y eventos.",
+    "ca": "Centres educatius, empreses i esdeveniments.",
+    "en": "Schools, companies and events."
+  },
+  "serv2.t": {
+    "es": "Patrocinios",
+    "ca": "Patrocinis",
+    "en": "Sponsorships"
+  },
+  "serv2.d": {
+    "es": "Marcas afines, en mis vídeos o en SOMA.",
+    "ca": "Marques afins, als meus vídeos o a SOMA.",
+    "en": "Like-minded brands, in my videos or on SOMA."
+  },
+  "serv3.t": {
+    "es": "Asesoría y consultas",
+    "ca": "Assessoria i consultes",
+    "en": "Advice and consultations"
+  },
+  "serv3.d": {
+    "es": "Sesiones individuales sobre evolución y conducta.",
+    "ca": "Sessions individuals sobre evolució i conducta.",
+    "en": "One-to-one sessions on evolution and behaviour."
+  },
+  "serv.btn": {
+    "es": "Pedir información",
+    "ca": "Demanar informació",
+    "en": "Get in touch"
+  },
+  "revolut.d": {
+    "es": "Aportación puntual, la cantidad que quieras.",
+    "ca": "Aportació puntual, la quantitat que vulguis.",
+    "en": "One-off contribution, any amount."
+  },
+  "nav.videos": {
+    "es": "Vídeos",
+    "ca": "Vídeos",
+    "en": "Videos"
+  },
+  "hero.cta.yt": {
+    "es": "Ver mi canal de YouTube",
+    "ca": "Veure el meu canal de YouTube",
+    "en": "Watch my YouTube channel"
+  },
+  "vid.eyebrow": {
+    "es": "Canal de YouTube",
+    "ca": "Canal de YouTube",
+    "en": "YouTube channel"
+  },
+  "vid.title": {
+    "es": "¿Qué te interesa?",
+    "ca": "Què t’interessa?",
+    "en": "What are you into?"
+  },
+  "vid.intro": {
+    "es": "Elige un tema y empieza por aquí.",
+    "ca": "Tria un tema i comença per aquí.",
+    "en": "Pick a topic and start here. Videos are in Spanish."
+  },
+  "vid.more": {
+    "es": "Hay más vídeos en el canal",
+    "ca": "Hi ha més vídeos al canal",
+    "en": "There are more videos on the channel"
+  },
+  "vid.sub": {
+    "es": "Suscribirme gratis",
+    "ca": "Subscriure-m’hi gratis",
+    "en": "Subscribe for free"
+  },
+  "about.short": {
+    "es": "Biólogo y divulgador. Aplico la **evolución** a los debates de hoy: pareja, poder, cooperación y cultura.",
+    "ca": "Biòleg i divulgador. Aplico l’**evolució** als debats d’avui: parella, poder, cooperació i cultura.",
+    "en": "Biologist and science communicator. I apply **evolution** to today’s debates: relationships, power, cooperation and culture."
+  },
+  "ch.more": {
+    "es": "Ver {n} entrevistas más",
+    "ca": "Veure {n} entrevistes més",
+    "en": "See {n} more interviews"
+  },
+  "ytm.t": {
+    "es": "Membresía de YouTube",
+    "ca": "Membres de YouTube",
+    "en": "YouTube membership"
+  },
+  "plate.cero": {
+    "es": "Lám. 0",
+    "ca": "Làm. 0",
+    "en": "Plate 0"
+  },
+  "vid.biblio": {
+    "es": "con bibliografía",
+    "ca": "amb bibliografia",
+    "en": "with references"
+  },
+  "why.otra": {
+    "es": "No es la «polilla de Darwin» de los buscadores: esa es *Xanthopan praedicta*, la esfinge de lengua larguísima que Darwin [predijo al ver una orquídea](https://doi.org/10.1111/j.1095-8339.2012.01250.x).",
+    "ca": "No és la «polilla de Darwin» dels cercadors: aquesta és *Xanthopan praedicta*, l’esfinx de llengua llarguíssima que Darwin [va predir en veure una orquídia](https://doi.org/10.1111/j.1095-8339.2012.01250.x).",
+    "en": "It is not the “Darwin’s moth” of search engines: that one is *Xanthopan praedicta*, the long-tongued hawkmoth Darwin [predicted on seeing an orchid](https://doi.org/10.1111/j.1095-8339.2012.01250.x)."
+  },
+  "why.fuentes": {
+    "es": "Fuentes: [Majerus, 2009](https://doi.org/10.1007/s12052-008-0107-y) (fechas y porcentajes) y [Cook y otros, 2012](https://doi.org/10.1098/rsbl.2011.1136) (los pájaros como causa).",
+    "ca": "Fonts: [Majerus, 2009](https://doi.org/10.1007/s12052-008-0107-y) (dates i percentatges) i [Cook i altres, 2012](https://doi.org/10.1098/rsbl.2011.1136) (els ocells com a causa).",
+    "en": "Sources: [Majerus, 2009](https://doi.org/10.1007/s12052-008-0107-y) (dates and percentages) and [Cook et al., 2012](https://doi.org/10.1098/rsbl.2011.1136) (birds as the cause)."
+  },
+  "ct.guia": {
+    "es": "Para charlas, entrevistas o patrocinios, dime fecha, lugar, público y duración.",
+    "ca": "Per a xerrades, entrevistes o patrocinis, digue’m data, lloc, públic i durada.",
+    "en": "For talks, interviews or sponsorships, tell me the date, place, audience and length."
+  },
+  "vid.pagina": {
+    "es": "Capítulos y fuentes",
+    "ca": "Capítols i fonts (en castellà)",
+    "en": "Chapters and sources (in Spanish)"
+  }
+}

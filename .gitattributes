@@ -1,0 +1,7 @@
+# Mismos saltos de línea en Windows y en GitHub
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.avif binary
+*.woff2 binary
+*.cmd text eol=crlf

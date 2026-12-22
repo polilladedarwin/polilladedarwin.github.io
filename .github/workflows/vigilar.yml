@@ -1,0 +1,30 @@
+# Cada lunes mira que la web, el dominio, los vídeos, los enlaces y las fuentes sigan bien.
+# Si algo falla, GitHub avisa por correo al dueño del repositorio.
+# GitHub apaga las tareas programadas tras 60 días sin cambios en el repositorio: «Ver estado de la web» lo indica.
+name: Vigilar la web
+
+on:
+  schedule:
+    - cron: '23 6 * * 1'
+      timezone: Europe/Madrid
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Web, dominio, certificado y vídeos
+        run: python3 -X utf8 herramientas/estado.py --texto --desde-fuera
+      - name: Enlaces
+        if: always()
+        run: python3 -X utf8 herramientas/comprobar.py --enlaces
+      - name: Fuentes científicas
+        if: always()
+        run: python3 -X utf8 herramientas/referencias.py --todas

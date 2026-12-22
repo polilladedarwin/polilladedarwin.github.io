@@ -2,3 +2,10 @@ Thumbs.db
 desktop.ini
 .DS_Store
 dns-cloudflare.txt
+__pycache__/
+
+# Web generada: la crea herramientas/construir.py y la publica GitHub Actions
+publico/
+
+# Informes, borradores y copias: el repositorio es público, esto no se sube nunca
+privado/

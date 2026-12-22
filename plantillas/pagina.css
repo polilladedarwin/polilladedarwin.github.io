@@ -1,0 +1,34 @@
+/* Páginas interiores: vídeos con fuentes, artículos y textos largos. Se añade a estilos.css. */
+.articulo { max-width: 760px; padding: clamp(32px, 6vw, 72px) 0 clamp(52px, 7vw, 92px); }
+.migas { font-size: .85rem; color: var(--gris); }
+.migas a { text-underline-offset: 3px; }
+.articulo h1 { margin: 18px 0 14px; font-size: clamp(min(2rem, 10vw), 5.2vw, 3.3rem); font-weight: 600; line-height: 1.08; letter-spacing: -.01em; }
+.articulo h2 { margin: 48px 0 16px; padding-top: 22px; font-size: 1.65rem; font-weight: 600; border-top: 1px solid var(--linea); }
+.articulo h3 { margin: 28px 0 10px; font-size: 1.25rem; }
+.articulo p { margin-top: 1em; }
+.articulo .cuerpo p, .articulo .cuerpo li { font-family: var(--serif); font-size: 1.17rem; line-height: 1.62; }
+.articulo a:not([class]) { color: var(--naranja-texto); text-underline-offset: 3px; }
+.articulo ul, .articulo ol { margin: 1em 0 0; padding-left: 1.3em; }
+.articulo li + li { margin-top: .45em; }
+.datos { font-size: .9rem; color: var(--gris); }
+.reproductor { position: relative; display: block; width: 100%; margin-top: 28px; aspect-ratio: 16 / 9; overflow: hidden; background: var(--tinta); border: 1px solid var(--linea); }
+.reproductor img, .reproductor iframe { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; }
+.reproductor .play { --play: #fff; position: absolute; inset: 0; margin: auto; width: 84px; height: 60px; color: var(--naranja); }
+.reproductor:hover .play { color: var(--tinta); }
+.capitulos, .fuentes { list-style: none; }
+.articulo .capitulos { padding: 0; border-top: 1px solid var(--linea); }
+.capitulos li { margin: 0; border-bottom: 1px solid var(--linea); }
+.articulo .capitulos li + li { margin: 0; }
+.capitulos a { display: flex; gap: 18px; padding: 11px 0; text-decoration: none; }
+.capitulos a:hover .n { color: var(--naranja-texto); text-decoration: underline; text-underline-offset: 3px; }
+.capitulos .t { flex: none; width: 4.2em; font-variant-numeric: tabular-nums; color: var(--gris); }
+.sello { align-self: center; margin-left: auto; padding: 2px 9px; font-size: .68rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gris); border: 1px solid var(--linea); white-space: nowrap; }
+.articulo .fuentes { list-style: decimal; }
+.fuentes li { font-size: .95rem; line-height: 1.55; overflow-wrap: anywhere; }
+.alerta { display: block; margin-top: 4px; padding-left: 10px; font-size: .88rem; border-left: 2px solid var(--naranja); }
+.borrador { margin-bottom: 28px; padding: 12px 16px; font-size: .92rem; background: var(--ficha); border: 1px dashed var(--naranja); }
+.articulo dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 24px; margin: 1em 0 0; }
+.articulo dt { font-weight: 600; }
+.articulo dd { margin: 0; }
+@media (max-width: 460px) { .articulo dl { grid-template-columns: 1fr; gap: 2px; } .articulo dd { margin-bottom: 10px; } .capitulos a { gap: 10px; } }
+.lema + .base { margin-top: 36px; }

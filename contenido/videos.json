@@ -1,0 +1,148 @@
+{
+  "temas": [
+    {
+      "id": "pareja",
+      "nombre": {
+        "es": "Amor y pareja",
+        "ca": "Amor i parella",
+        "en": "Love and relationships"
+      }
+    },
+    {
+      "id": "poder",
+      "nombre": {
+        "es": "Política y poder",
+        "ca": "Política i poder",
+        "en": "Politics and power"
+      }
+    },
+    {
+      "id": "naturaleza",
+      "nombre": {
+        "es": "Naturaleza y ciencia",
+        "ca": "Natura i ciència",
+        "en": "Nature and science"
+      }
+    }
+  ],
+  "videos": [
+    {
+      "id": "VXKp6XEykh8",
+      "tema": "pareja",
+      "fecha": "2026-02-16",
+      "segundos": 586,
+      "titulo": {
+        "es": "El amor como estrategia evolutiva",
+        "ca": "L’amor com a estratègia evolutiva",
+        "en": "Love as an evolutionary strategy"
+      }
+    },
+    {
+      "id": "EV5StmyBZJk",
+      "tema": "pareja",
+      "fecha": "2022-05-20",
+      "segundos": 766,
+      "titulo": {
+        "es": "¿Existe el poliamor? ¿Constructo social o biología?",
+        "ca": "Existeix el poliamor? Constructe social o biologia?",
+        "en": "Does polyamory exist? Social construct or biology?"
+      },
+      "bibliografia": true
+    },
+    {
+      "id": "_OnATvrjlMo",
+      "tema": "pareja",
+      "fecha": "2022-12-20",
+      "segundos": 770,
+      "titulo": {
+        "es": "Autodomesticación: ¿explicación científica de la hipergamia?",
+        "ca": "Autodomesticació: explicació científica de la hipergàmia?",
+        "en": "Self-domestication: a scientific explanation of hypergamy?"
+      },
+      "bibliografia": true
+    },
+    {
+      "id": "Seqkd677ZBg",
+      "tema": "poder",
+      "fecha": "2025-12-25",
+      "segundos": 8343,
+      "titulo": {
+        "es": "Política y poder desde la biología",
+        "ca": "Política i poder des de la biologia",
+        "en": "Politics and power through biology"
+      },
+      "nota": {
+        "es": "Entrevista en Zoom Out",
+        "ca": "Entrevista a Zoom Out",
+        "en": "Interview on Zoom Out"
+      }
+    },
+    {
+      "id": "aPJSSO-wbZQ",
+      "tema": "poder",
+      "fecha": "2022-09-25",
+      "segundos": 666,
+      "titulo": {
+        "es": "¿Origen del Estado? Nomadismo para una sociedad igualitaria",
+        "ca": "Origen de l’Estat? Nomadisme per a una societat igualitària",
+        "en": "Origin of the state? Nomadism for an egalitarian society"
+      },
+      "bibliografia": true
+    },
+    {
+      "id": "EUGbVY77FvM",
+      "tema": "poder",
+      "fecha": "2022-10-02",
+      "segundos": 1105,
+      "titulo": {
+        "es": "¿Cómo debe ser un líder? Pregunto en la calle",
+        "ca": "Com ha de ser un líder? Ho pregunto al carrer",
+        "en": "What should a leader be like? I ask people"
+      }
+    },
+    {
+      "id": "WEzhFUjOLog",
+      "tema": "naturaleza",
+      "fecha": "2026-01-29",
+      "segundos": 4460,
+      "titulo": {
+        "es": "Por qué vivir lejos de la naturaleza nos enferma",
+        "ca": "Per què viure lluny de la natura ens emmalalteix",
+        "en": "Why living far from nature makes us ill"
+      },
+      "nota": {
+        "es": "Entrevista en Proyecto Despegue",
+        "ca": "Entrevista a Proyecto Despegue",
+        "en": "Interview on Proyecto Despegue"
+      }
+    },
+    {
+      "id": "qvB88IqPD1E",
+      "tema": "naturaleza",
+      "fecha": "2026-08-07",
+      "segundos": 2937,
+      "titulo": {
+        "es": "El porqué de los incendios de sexta generación",
+        "ca": "El perquè dels incendis de sisena generació",
+        "en": "What causes sixth-generation wildfires"
+      },
+      "nota": {
+        "es": "Directo con Sergio Arias",
+        "ca": "Directe amb Sergio Arias",
+        "en": "Live with Sergio Arias"
+      }
+    },
+    {
+      "id": "LWLT_ArAmvY",
+      "tema": "naturaleza",
+      "fecha": "2026-02-12",
+      "segundos": 493,
+      "titulo": {
+        "es": "¿Por qué no hay mujeres científicas? El gran problema de la ciencia",
+        "ca": "Per què no hi ha dones científiques? El gran problema de la ciència",
+        "en": "Why are there no women scientists? Science’s great problem"
+      },
+      "bibliografia": true
+    }
+  ]
+}

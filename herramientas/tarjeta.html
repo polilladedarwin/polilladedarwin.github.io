@@ -2,9 +2,11 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<!-- Plantilla de la imagen para redes (og.jpg, 1200x630). Se captura con Chrome sin ventana. -->
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,400&family=Public+Sans:wght@600&display=swap" rel="stylesheet">
+<!-- Plantilla de la imagen que sale al compartir la web (estaticos/og.jpg, 1200x630). Se abre en el navegador y se captura a ese tamaño. -->
 <style>
+  @font-face { font-family: "Source Serif 4"; src: url("../estaticos/fuentes/source-serif-4.woff2"); font-weight: 400 600; }
+  @font-face { font-family: "Source Serif 4"; src: url("../estaticos/fuentes/source-serif-4-cursiva.woff2"); font-weight: 400; font-style: italic; }
+  @font-face { font-family: "Public Sans"; src: url("../estaticos/fuentes/public-sans.woff2"); font-weight: 400 700; }
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
   body { background: #f4f0e6; color: #1e2a22; font-family: "Source Serif 4", Georgia, serif; display: grid; grid-template-columns: 1fr 400px; align-items: center; gap: 56px; padding: 0 72px; box-sizing: border-box; }
   .marca { display: flex; align-items: center; gap: 14px; font-family: "Public Sans", sans-serif; font-weight: 600; font-size: 20px; letter-spacing: .2em; text-transform: uppercase; }
@@ -20,11 +22,11 @@
 </head>
 <body>
   <div>
-    <div class="marca"><img src="../favicon.svg" alt="">La Polilla de Darwin</div>
+    <div class="marca"><img src="../estaticos/favicon.svg" alt="">La Polilla de Darwin</div>
     <h1>Aleix<br>Canamasas Font</h1>
     <p>Biólogo y divulgador. <em>Evolución</em> para entender el amor, el poder y la vida moderna.</p>
     <div class="yt"><svg viewBox="0 0 24 17"><rect width="24" height="17" rx="4" fill="#fff"/><path d="M9.6 4.6v7.8l6.8-3.9z" fill="#b0541f"/></svg>YouTube · @polilladedarwin</div>
   </div>
-  <figure><img src="../aleix.jpg" alt=""></figure>
+  <figure><img src="../estaticos/aleix.jpg" alt=""></figure>
 </body>
 </html>

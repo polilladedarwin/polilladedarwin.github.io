@@ -1,225 +1,523 @@
-"""Genera la web en tres idiomas y los archivos para buscadores e IA.
+"""Genera la web en publico/ a partir de contenido/ (textos y datos) y plantillas/ (diseño).
 
-Uso (desde la carpeta de la web):  python herramientas/construir.py
+Uso, desde la carpeta de la web:
+  python herramientas/construir.py               genera publico/
+  python herramientas/construir.py --ver         la genera y la abre en el navegador
+  python herramientas/construir.py --borradores  añade las páginas de privado/borradores y prueba el orden
+                                                 alternativo de secciones, si lo hay. Sale en
+                                                 privado/vista-previa y nunca se publica
 
-- index.html es la plantilla (castellano). Los textos de los tres idiomas
-  están en herramientas/traducciones.json; los datos de SEO, aquí abajo.
-- Genera: index.html (es), ca/index.html, en/index.html y sitemap.xml.
-Ejecutarlo siempre después de cambiar textos o vídeos.
+Solo necesita Python 3.12 o posterior. No hay que editar nada de publico/: se borra y se rehace.
 """
+import argparse
+import base64
+import hashlib
 import html
 import json
 import re
+import shutil
+import sys
 from datetime import date
 from pathlib import Path
 
+import paginas
+
 RAIZ = Path(__file__).resolve().parent.parent
-WEB = 'https://polilladedarwin.com/'
-HOY = date.today().isoformat()
+CONTENIDO, PLANTILLAS, ESTATICOS = RAIZ / 'contenido', RAIZ / 'plantillas', RAIZ / 'estaticos'
+PUBLICO, PRIVADO = RAIZ / 'publico', RAIZ / 'privado'
 IDIOMAS = ['es', 'ca', 'en']
 RUTA = {'es': '', 'ca': 'ca/', 'en': 'en/'}
 LOCALE = {'es': 'es_ES', 'ca': 'ca_ES', 'en': 'en_GB'}
-
-SEO = {
-    'es': {
-        'title': 'Aleix Canamasas Font · Biólogo y divulgador | La Polilla de Darwin',
-        'desc': 'Aleix Canamasas Font, biólogo y divulgador científico. Vídeos sobre evolución humana, amor y pareja, poder y naturaleza en el canal La Polilla de Darwin.',
-        'job': 'Biólogo y divulgador científico',
-        'person': 'Biólogo especializado en antropología biológica y psicología evolucionista. Divulga sobre evolución humana, pareja, poder y naturaleza en YouTube como La Polilla de Darwin y es cofundador del programa SOMA.',
-        'knows': ['Biología evolutiva', 'Antropología biológica', 'Psicología evolucionista', 'Evolución humana', 'Comportamiento humano', 'Selección sexual', 'Relaciones de pareja', 'Divulgación científica'],
-        'img_alt': 'Aleix Canamasas Font, biólogo y divulgador · La Polilla de Darwin',
-        'idiomas': 'Idioma',
-    },
-    'ca': {
-        'title': 'Aleix Canamasas Font · Biòleg i divulgador | La Polilla de Darwin',
-        'desc': 'Aleix Canamasas Font, biòleg i divulgador científic. Vídeos sobre evolució humana, amor i parella, poder i natura al canal La Polilla de Darwin.',
-        'job': 'Biòleg i divulgador científic',
-        'person': 'Biòleg especialitzat en antropologia biològica i psicologia evolucionista. Divulga sobre evolució humana, parella, poder i natura a YouTube com a La Polilla de Darwin i és cofundador del programa SOMA.',
-        'knows': ['Biologia evolutiva', 'Antropologia biològica', 'Psicologia evolucionista', 'Evolució humana', 'Comportament humà', 'Selecció sexual', 'Relacions de parella', 'Divulgació científica'],
-        'img_alt': 'Aleix Canamasas Font, biòleg i divulgador · La Polilla de Darwin',
-        'idiomas': 'Idioma',
-    },
-    'en': {
-        'title': 'Aleix Canamasas Font · Biologist and science communicator | La Polilla de Darwin',
-        'desc': 'Aleix Canamasas Font, biologist and science communicator from Barcelona. Videos (in Spanish) on human evolution, love and relationships, power and nature.',
-        'job': 'Biologist and science communicator',
-        'person': 'Biologist specialising in biological anthropology and evolutionary psychology. He explains human evolution, relationships, power and nature on YouTube as La Polilla de Darwin and is a co-founder of the SOMA show.',
-        'knows': ['Evolutionary biology', 'Biological anthropology', 'Evolutionary psychology', 'Human evolution', 'Human behaviour', 'Sexual selection', 'Romantic relationships', 'Science communication'],
-        'img_alt': 'Aleix Canamasas Font, biologist and science communicator · La Polilla de Darwin',
-        'idiomas': 'Language',
-    },
+MESES = {
+    'es': 'Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic'.split(),
+    'ca': 'Gen. Febr. Març Abr. Maig Juny Jul. Ag. Set. Oct. Nov. Des.'.split(),
+    'en': 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(),
 }
 
-REDES = [
-    'https://www.youtube.com/@polilladedarwin',
-    'https://www.instagram.com/polilladedarwin/',
-    'https://www.tiktok.com/@polilladedarwin',
-    'https://x.com/polilladedarwin',
-    'https://es.linkedin.com/in/aleix-canamasas-font-b9b039157',
-]
 
-# Vídeos destacados: id, fecha de publicación, duración en segundos, tema
-VIDEOS = [
-    ('VXKp6XEykh8', '2026-02-16', 586, 'pareja'),
-    ('EV5StmyBZJk', '2022-05-20', 766, 'pareja'),
-    ('_OnATvrjlMo', '2022-12-20', 770, 'pareja'),
-    ('Seqkd677ZBg', '2025-12-25', 8343, 'poder'),
-    ('aPJSSO-wbZQ', '2022-09-25', 666, 'poder'),
-    ('EUGbVY77FvM', '2022-10-02', 1105, 'poder'),
-    ('WEzhFUjOLog', '2026-01-29', 4460, 'naturaleza'),
-    ('qvB88IqPD1E', '2026-08-07', 2937, 'naturaleza'),
-    ('LWLT_ArAmvY', '2026-02-12', 493, 'naturaleza'),
-]
-# Textos que usa el JavaScript de la página (el resto se escribe en el HTML)
-CLAVES_JS = ['plate.typica', 'plate.carbonaria', 'plate.aria.typica', 'plate.aria.carbonaria', 'ct.copied', 'ct.fail']
+# ---------- Utilidades ----------
+
+def leer(ruta):
+    try:
+        return json.loads(ruta.read_text(encoding='utf-8'))
+    except json.JSONDecodeError as e:
+        raise SystemExit(f'{ruta.relative_to(RAIZ)}: hay un error de formato en la línea {e.lineno}: {e.msg}')
 
 
 def esc(t):
-    return html.escape(t, quote=True)
+    return html.escape(str(t), quote=True)
 
 
-def url(l):
-    return WEB + RUTA[l]
+def marcado(t):
+    """Texto de contenido/ → HTML. Admite **negrita**, *cursiva* y [enlace](dirección); lo demás se escapa."""
+    t = esc(t)
+    t = re.sub(r'\[([^\]]+)\]\((https://[^)\s]*)\)', r'<a href="\2" target="_blank" rel="noopener">\1</a>', t)
+    t = re.sub(r'\[([^\]]+)\]\(([#/][^)\s]*)\)', r'<a href="\2">\1</a>', t)
+    t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
+    return re.sub(r'\*(.+?)\*', r'<em>\1</em>', t)
 
 
-def datos_estructurados(l, T):
-    S = SEO[l]
-    yo = WEB + '#aleix'
-    videos = [{
-        '@type': 'VideoObject',
-        'name': T['vid.' + v],
-        'description': f"{T['tema.' + tema]} · {T['vid.' + v]}",
-        'thumbnailUrl': [f'{WEB}videos/{v}.jpg', f'https://i.ytimg.com/vi/{v}/hqdefault.jpg'],
-        'uploadDate': fecha,
-        'duration': f'PT{seg // 60}M{seg % 60}S',
-        'embedUrl': f'https://www.youtube.com/embed/{v}',
-        'url': f'https://www.youtube.com/watch?v={v}',
-        'inLanguage': 'es',
-        'author': {'@id': yo},
-    } for v, fecha, seg, tema in VIDEOS]
-    grafo = [
+def llano(t):
+    """El mismo texto sin marcas, para atributos y datos estructurados."""
+    return re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', str(t)).replace('*', '')
+
+
+def mes(fecha, l):
+    a, m = fecha.split('-')[:2]
+    return f'{MESES[l][int(m) - 1]} {a}'
+
+
+def duracion(segundos):
+    m = round(segundos / 60)
+    return f'{m} min' if m < 60 else f'{m // 60} h {m % 60} min'
+
+
+def dia(fecha):
+    a, m, d = fecha.split('-')
+    largo = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
+    return f'{int(d)} de {largo[int(m) - 1]} de {a}'
+
+
+def huella(datos, n=8):
+    return hashlib.sha256(datos if isinstance(datos, bytes) else datos.encode('utf-8')).hexdigest()[:n]
+
+
+def rellenar(plantilla, textos, valores, bloques, l):
+    """Sustituye {{t clave}} (texto), {{a clave}} (atributo), {{v nombre}} (valor) y {{b nombre}} (bloque)."""
+    def cambia(m):
+        tipo, clave = m.group(1), m.group(2)
+        fuente = {'t': textos, 'a': textos, 'v': valores, 'b': bloques}[tipo]
+        if clave not in fuente:
+            raise SystemExit(f'La plantilla pide «{clave}» y no existe en contenido/ (tipo {tipo}, idioma {l})')
+        x = fuente[clave]
+        return {'t': lambda: marcado(x[l]), 'a': lambda: esc(llano(x[l])), 'v': lambda: esc(x), 'b': lambda: x}[tipo]()
+    return re.sub(r'\{\{([tavb]) ([\w.\-]+)\}\}', cambia, plantilla)
+
+
+# ---------- Piezas de la página ----------
+
+FLECHA = '<span aria-hidden="true">↗</span>'
+PLAY = ('<svg class="play" viewBox="0 0 24 17" aria-hidden="true"><rect width="24" height="17" rx="4" fill="currentColor"/>'
+        '<path d="M9.6 4.6v7.8l6.8-3.9z" fill="var(--play)"/></svg>')
+
+
+def imagen(base, anchos, sizes, ancho, alto, alt='', extra=''):
+    """Imagen en AVIF con varios tamaños y JPG de reserva."""
+    srcset = ', '.join(f'/{base}-{a}.avif {a}w' for a in anchos)
+    return (f'<picture><source type="image/avif" srcset="{srcset}" sizes="{sizes}">'
+            f'<img src="/{base}.jpg" width="{ancho}" height="{alto}" alt="{esc(alt)}"{extra}></picture>')
+
+
+def externo(url, clase, dentro):
+    return f'<a class="{clase}" href="{esc(url)}" target="_blank" rel="noopener">{dentro}</a>'
+
+
+def bloque_temas(V, T, l, propias):
+    """propias: {id de YouTube: ruta} de los vídeos que ya tienen página con sus fuentes."""
+    columnas = []
+    for t in V['temas']:
+        videos = ''
+        for v in (v for v in V['videos'] if v['tema'] == t['id']):
+            fuentes = f'<a class="ver-fuentes" href="/{propias[v["id"]]}/">{marcado(T["vid.pagina"][l])}</a>' if v['id'] in propias else ''
+            videos += f'\n            <li>{externo("https://www.youtube.com/watch?v=" + v["id"], "video", tarjeta(v, T, l))}{fuentes}</li>'
+        columnas.append(f'''<div class="tema-col" id="tema-{t['id']}">
+          <h3>{marcado(t['nombre'][l])}</h3>
+          <ul>{videos}
+          </ul>
+        </div>''')
+    return '\n        '.join(columnas)
+
+
+def tarjeta(v, T, l):
+    img = imagen(f'videos/{v["id"]}', [320, 640], '(max-width: 860px) 42vw, 380px', 640, 360, '', ' loading="lazy"')
+    datos = [v['nota'][l]] if v.get('nota') else []
+    datos += [duracion(v['segundos']), v['fecha'][:4]] + ([T['vid.biblio'][l]] if v.get('bibliografia') else [])
+    return (f'<span class="miniatura">{img}{PLAY}</span><span class="video-texto"><span class="video-titulo">{marcado(v["titulo"][l])}</span>'
+            f'<span class="video-datos">{marcado(" · ".join(datos))}</span></span>')
+
+
+def boton_ver(url, T, l, de, clave=None):
+    """«Ver episodio ↗». El nombre del programa va oculto a la vista, para quien navega con lector de pantalla."""
+    texto = T[clave or ('listen' if 'spotify.com' in url else 'watch')][l]
+    return externo(url, 'ver', f'{marcado(texto)}<span class="oculto">: {marcado(de)}</span> {FLECHA}')
+
+
+def bloque_soma(E, T, l):
+    salida = []
+    for x in E['soma']:
+        arriba = T['type.debate'][l] if x.get('tipo') == 'debate' else mes(x['fecha'], l)
+        salida.append(f'''<li class="invitado produccion">
+          <span class="fecha">{marcado(arriba)}</span>
+          <h3>{marcado(x['titulo'][l])}</h3>
+          <p class="tema">{marcado(x['detalle'][l])}</p>
+          {boton_ver(x['enlace'], T, l, x['titulo'][l])}
+        </li>''')
+    return '\n        '.join(salida)
+
+
+def bloque_invitado(lista, T, l):
+    salida = []
+    for x in lista:
+        fechas = ' · '.join(mes(f, l) for f in x['fechas'])
+        if len(x['enlaces']) == 1:
+            ver = boton_ver(x['enlaces'][0], T, l, x['programa'])
+        else:
+            ver = '<div class="vers">' + ''.join(boton_ver(u, T, l, x['programa'], f'v{i}') for i, u in enumerate(x['enlaces'], 1)) + '</div>'
+        salida.append(f'''<li class="invitado">
+          <span class="fecha">{fechas}</span>
+          <h3>{marcado(x['programa'])}</h3>
+          <p class="tema">{marcado(x['tema'][l])}</p>
+          {ver}
+        </li>''')
+    return '\n        '.join(salida)
+
+
+# ---------- Cabecera, buscadores y seguridad ----------
+
+def datos_estructurados(S, l, fecha):
+    web, p, seo = S['web'], S['persona'], S['seo'][l]
+    yo = web + '#aleix'
+    pagina = web + RUTA[l]
+    return {'@context': 'https://schema.org', '@graph': [
         {
             '@type': 'Person', '@id': yo,
-            'name': 'Aleix Canamasas Font', 'givenName': 'Aleix', 'familyName': 'Canamasas Font',
-            'jobTitle': S['job'], 'description': S['person'],
-            'url': WEB, 'image': WEB + 'aleix.jpg',
-            'contactPoint': {'@type': 'ContactPoint', 'contactType': 'press', 'url': WEB + '#contacto'},
-            'homeLocation': {'@type': 'Place', 'name': 'Barcelona'},
-            'alumniOf': [
-                {'@type': 'CollegeOrUniversity', 'name': 'Universitat de Vic - Universitat Central de Catalunya (UVic)'},
-                {'@type': 'CollegeOrUniversity', 'name': 'Universitat de Barcelona (UB)'},
-                {'@type': 'CollegeOrUniversity', 'name': 'Universitat Autònoma de Barcelona (UAB)'},
-            ],
-            'knowsAbout': S['knows'],
-            'affiliation': {'@type': 'Organization', 'name': 'SOMA', 'url': 'https://www.youtube.com/@SOMAprograma'},
-            'sameAs': REDES,
+            'name': p['nombre'], 'givenName': p['nombre_pila'], 'familyName': p['apellidos'], 'alternateName': S['marca'],
+            'jobTitle': seo['oficio'], 'description': seo['persona'], 'url': web, 'image': web + 'aleix.jpg',
+            'contactPoint': {'@type': 'ContactPoint', 'contactType': 'press', 'url': web + '#contacto'},
+            'homeLocation': {'@type': 'Place', 'name': p['ciudad']},
+            'alumniOf': [{'@type': 'CollegeOrUniversity', 'name': n} for n in p['formacion']],
+            'knowsAbout': seo['temas'],
+            'affiliation': {'@type': 'Organization', 'name': S['soma']['nombre'], 'url': S['soma']['url'], 'sameAs': [S['soma']['canal']]},
+            'sameAs': [r['url'] for r in S['redes']] + ['https://www.youtube.com/channel/' + S['canal']['id']],
         },
         {
-            '@type': 'WebSite', '@id': WEB + '#web', 'url': WEB,
-            'name': 'La Polilla de Darwin', 'alternateName': ['Polilla de Darwin', 'Aleix Canamasas Font'],
-            'inLanguage': IDIOMAS, 'publisher': {'@id': yo},
+            '@type': 'WebSite', '@id': web + '#web', 'url': web, 'name': S['marca'],
+            'alternateName': ['Polilla de Darwin', p['nombre']], 'inLanguage': IDIOMAS, 'publisher': {'@id': yo},
         },
         {
-            '@type': 'ProfilePage', '@id': url(l) + '#pagina', 'url': url(l),
-            'name': S['title'], 'description': S['desc'], 'inLanguage': l,
-            'isPartOf': {'@id': WEB + '#web'}, 'mainEntity': {'@id': yo}, 'about': {'@id': yo},
-            'primaryImageOfPage': WEB + 'og.jpg', 'dateModified': HOY,
-            'video': videos,
+            '@type': 'ProfilePage', '@id': pagina + '#pagina', 'url': pagina, 'name': seo['titulo'], 'description': seo['descripcion'],
+            'inLanguage': l, 'isPartOf': {'@id': web + '#web'}, 'mainEntity': {'@id': yo},
+            'primaryImageOfPage': web + 'og.jpg', 'dateModified': fecha,
         },
-    ]
-    return json.dumps({'@context': 'https://schema.org', '@graph': grafo}, ensure_ascii=False, indent=1)
+    ]}
 
 
-def cabecera_seo(l, T):
-    S = SEO[l]
-    alternos = ''.join(f'<link rel="alternate" hreflang="{x}" href="{url(x)}">\n' for x in IDIOMAS)
-    otros = ''.join(f'<meta property="og:locale:alternate" content="{LOCALE[x]}">\n' for x in IDIOMAS if x != l)
-    return f'''<!-- SEO: lo genera herramientas/construir.py -->
-<title>{esc(S['title'])}</title>
-<meta name="description" content="{esc(S['desc'])}">
-<meta name="author" content="Aleix Canamasas Font">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<link rel="canonical" href="{url(l)}">
-{alternos}<link rel="alternate" hreflang="x-default" href="{WEB}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+def politica(css, marcos=''):
+    """Política de seguridad: solo se carga lo que está en la propia web."""
+    h = base64.b64encode(hashlib.sha256(css.encode('utf-8')).digest()).decode()
+    return ("default-src 'none'; script-src 'self'; style-src 'sha256-" + h + "'; img-src 'self' data:; font-src 'self'; connect-src 'self'; "
+            + (f'frame-src {marcos}; ' if marcos else '') + "base-uri 'none'; form-action 'none'")
+
+
+def cabeza(S, l, css, titulo, descripcion, url, ld, scripts, tipo='profile', alternos=(), imagen_og=None, robots=None, marcos=''):
+    web, seo = S['web'], S['seo'][l]
+    enlaces = ''.join(f'<link rel="alternate" hreflang="{x}" href="{web + RUTA[x]}">\n' for x in alternos)
+    if alternos:
+        enlaces += f'<link rel="alternate" hreflang="x-default" href="{web}">\n'
+    otros = ''.join(f'<meta property="og:locale:alternate" content="{LOCALE[x]}">\n' for x in alternos if x != l)
+    perfil = (f'<meta property="profile:first_name" content="{esc(S["persona"]["nombre_pila"])}">\n'
+              f'<meta property="profile:last_name" content="{esc(S["persona"]["apellidos"])}">\n') if tipo == 'profile' else ''
+    og = imagen_og or (web + 'og.jpg', 1200, 630, seo['imagen_alt'])
+    datos = json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+    guiones = '\n'.join(f'<script src="/{n}?v={huella(js)}" defer></script>' for n, js in scripts)
+    return f'''<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{politica(css, marcos)}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f0e6">
+<title>{esc(titulo)}</title>
+<meta name="description" content="{esc(descripcion)}">
+<meta name="author" content="{esc(S['persona']['nombre'])}">
+<meta name="robots" content="{robots or 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}">
+<link rel="canonical" href="{url}">
+{enlaces}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:type" content="profile">
-<meta property="og:site_name" content="La Polilla de Darwin">
-<meta property="og:title" content="{esc(S['title'])}">
-<meta property="og:description" content="{esc(S['desc'])}">
-<meta property="og:url" content="{url(l)}">
+<link rel="preload" href="/fuentes/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fuentes/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="{tipo}">
+<meta property="og:site_name" content="{esc(S['marca'])}">
+<meta property="og:title" content="{esc(titulo)}">
+<meta property="og:description" content="{esc(descripcion)}">
+<meta property="og:url" content="{url}">
 <meta property="og:locale" content="{LOCALE[l]}">
-{otros}<meta property="og:image" content="{WEB}og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{esc(S['img_alt'])}">
-<meta property="profile:first_name" content="Aleix">
-<meta property="profile:last_name" content="Canamasas Font">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@polilladedarwin">
-<meta name="twitter:creator" content="@polilladedarwin">
-<script type="application/ld+json">
-{datos_estructurados(l, T)}
-</script>
-<!-- /SEO -->'''
+{otros}<meta property="og:image" content="{og[0]}">
+<meta property="og:image:width" content="{og[1]}">
+<meta property="og:image:height" content="{og[2]}">
+<meta property="og:image:alt" content="{esc(og[3])}">
+{perfil}<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="{S['canal']['usuario']}">
+<meta name="twitter:creator" content="{S['canal']['usuario']}">
+<style>{css}</style>
+<script type="application/ld+json">{datos}</script>
+{guiones}'''
 
 
-def selector_idiomas(l):
-    base = '../' if RUTA[l] else ''
-    enlaces = ''.join(
-        f'<a href="{(base + RUTA[x]) or "./"}" hreflang="{x}" lang="{x}"{" aria-current=\"page\"" if x == l else ""}>{x.upper()}</a>'
-        for x in IDIOMAS)
-    return f'<!-- IDIOMAS --><nav class="idiomas" aria-label="{SEO[l]["idiomas"]}">{enlaces}</nav><!-- /IDIOMAS -->'
+def selector_idiomas(S, l):
+    enlaces = ''
+    for x in IDIOMAS:
+        actual = ' aria-current="page"' if x == l else ''
+        enlaces += f'<a href="/{RUTA[x]}" hreflang="{x}" lang="{x}"{actual}>{x.upper()}</a>'
+    return f'<nav class="idiomas" aria-label="{esc(S["seo"][l]["idioma"])}">{enlaces}</nav>'
 
 
-def traducir(s, T, l):
-    def texto(m):
-        tag, antes, tipo, clave, despues, _ = m.groups()
-        if clave not in T:
-            raise KeyError(f'Falta la traducción "{clave}" ({l})')
-        v = T[clave] if tipo == '-html' else esc(T[clave])
-        return f'<{tag}{antes} data-i18n{tipo}="{clave}"{despues}>{v}</{tag}>'
-    s = re.sub(r'<(\w+)\b([^>]*?) data-i18n(|-html)="([^"]+)"([^>]*)>(.*?)</\1>', texto, s, flags=re.S)
-    for attr, nombre in (('aria', 'aria-label'), ('alt', 'alt'), ('ph', 'placeholder')):
-        def atributo(m):
-            etiqueta, clave = m.group(0), m.group(1)
-            etiqueta = re.sub(r'\s%s="[^"]*"' % nombre, '', etiqueta)
-            return etiqueta.replace(f' data-i18n-{attr}=', f' {nombre}="{esc(T[clave])}" data-i18n-{attr}=', 1)
-        s = re.sub(r'<[^>]*\sdata-i18n-%s="([^"]+)"[^>]*>' % attr, atributo, s)
-    return s
+def comprimir_css(css):
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    partes = re.split(r'("(?:[^"\\]|\\.)*")', css)          # no se toca lo que va entre comillas
+    for i in range(0, len(partes), 2):
+        partes[i] = re.sub(r'\s*([{};,>])\s*', r'\1', re.sub(r'\s+', ' ', partes[i])).replace(';}', '}')
+        partes[i] = re.sub(r'(?<=[a-z\-]):\s+', ':', partes[i])
+    return ''.join(partes).strip()
 
 
-def construir():
-    plantilla = (RAIZ / 'index.html').read_text(encoding='utf-8')
-    TR = json.loads((RAIZ / 'herramientas' / 'traducciones.json').read_text(encoding='utf-8'))
+# ---------- Archivos para buscadores ----------
+
+def mapa(S, fechas, interiores):
+    alternos = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{x}" href="{S["web"] + RUTA[x]}"/>' for x in IDIOMAS) + \
+        f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{S["web"]}"/>'
+    urls = ''.join(f'\n  <url>\n    <loc>{S["web"] + RUTA[l]}</loc>\n    <lastmod>{fechas[l]["fecha"]}</lastmod>{alternos}\n  </url>' for l in IDIOMAS)
+    urls += ''.join(f'\n  <url>\n    <loc>{S["web"]}{p["ruta"]}/</loc>\n    <lastmod>{p["actualizado"]}</lastmod>\n  </url>' for p in interiores)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            f'xmlns:xhtml="http://www.w3.org/1999/xhtml">{urls}\n</urlset>\n')
+
+
+def canal_rss(S, interiores):
+    """feed.xml: la audiencia puede seguir la web sin depender de YouTube ni de ninguna red."""
+    web, lista = S['web'], sorted((p for p in interiores if p['tipo'] == 'video'), key=lambda p: p.get('publicado', p['actualizado']), reverse=True)
+    entradas = ''.join(f'''
+  <entry>
+    <id>{web}{p['ruta']}/</id>
+    <title>{esc(llano(p['titulo']))}</title>
+    <link href="{web}{p['ruta']}/"/>
+    <published>{p.get('publicado', p['actualizado'])}T00:00:00Z</published>
+    <updated>{p['actualizado']}T00:00:00Z</updated>
+    <summary>{esc(p['descripcion'])}</summary>
+  </entry>''' for p in lista)
+    return f'''<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="es">
+  <id>{web}</id>
+  <title>{esc(S['marca'])}</title>
+  <link rel="self" href="{web}feed.xml"/>
+  <link href="{web}"/>
+  <author><name>{esc(S['persona']['nombre'])}</name></author>
+  <updated>{lista[0]['actualizado']}T00:00:00Z</updated>{entradas}
+</feed>
+'''
+
+
+def resumen_ia(S, V, E):
+    """llms.txt: resumen en texto. Google no lo usa; otros asistentes pueden leerlo. Sale solo de contenido/."""
+    p, seo, web = S['persona'], S['seo'], S['web']
+    lineas = [f'# {S["marca"]} · {p["nombre"]}', '', f'> {seo["es"]["persona"]}', '', '## Datos', '',
+              f'- Nombre: {p["nombre"]} (en redes: {S["canal"]["usuario"]})', f'- {seo["es"]["oficio"]}, {p["ciudad"]}',
+              f'- Formación: {"; ".join(p["formacion"])}', f'- Contacto: {web}#contacto', '',
+              '## Canales', '', f'- [Web]({web}), también en [catalán]({web}ca/) y en [inglés]({web}en/)']
+    lineas += [f'- [{r["nombre"]}]({r["url"]})' for r in S['redes']]
+    for t in V['temas']:
+        lineas += ['', f'## Vídeos · {t["nombre"]["es"]}', '']
+        lineas += [f'- [{llano(v["titulo"]["es"])}](https://www.youtube.com/watch?v={v["id"]}) ({v["fecha"][:4]})' for v in V['videos'] if v['tema'] == t['id']]
+    lineas += ['', '## Entrevistas como invitado', '']
+    lineas += [f'- {x["programa"]}: {llano(x["tema"]["es"])}. ' + ' '.join(x['enlaces']) for x in E['invitado']]
+    lineas += ['', '## In English', '', seo['en']['persona'], '']
+    return '\n'.join(lineas)
+
+
+# ---------- Comprobación del contenido ----------
+
+def ordenar(plantilla, orden):
+    """Coloca las secciones de la portada en el orden de sitio.json y alterna el fondo."""
+    patron = re.compile(r'  <section class="seccion" id="([\w-]+)">\n.*?\n  </section>\n', re.S)
+    hallados = list(patron.finditer(plantilla))
+    trozos = {m[1]: m[0] for m in hallados}
+    if sorted(trozos) != sorted(orden):
+        raise SystemExit(f'sitio.json · orden: tiene que incluir exactamente estas secciones: {", ".join(trozos)}')
+    nuevo = '\n'.join(trozos[i].replace('class="seccion"', 'class="seccion alterna"', 1) if n % 2 else trozos[i] for n, i in enumerate(orden))
+    return plantilla[:hallados[0].start()] + nuevo + plantilla[hallados[-1].end():]
+
+
+def revisar_contenido(S, T, V, E):
+    fallos = []
+
+    def tri(x, donde):
+        for l in IDIOMAS:
+            if not isinstance(x, dict) or not str(x.get(l, '')).strip():
+                fallos.append(f'{donde}: falta el texto en «{l}»')
+
+    for k, x in T.items():
+        tri(x, f'textos.json · {k}')
+    temas = {t['id'] for t in V['temas']}
+    for t in V['temas']:
+        tri(t['nombre'], f'videos.json · tema {t["id"]}')
+    vistos = set()
+    for v in V['videos']:
+        d = f'videos.json · {v.get("id")}'
+        if not re.fullmatch(r'[\w-]{11}', v.get('id', '')):
+            fallos.append(f'{d}: el identificador de YouTube tiene que tener 11 caracteres')
+        if v['id'] in vistos:
+            fallos.append(f'{d}: está repetido')
+        vistos.add(v['id'])
+        if v.get('tema') not in temas:
+            fallos.append(f'{d}: el tema «{v.get("tema")}» no existe')
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', v.get('fecha', '')):
+            fallos.append(f'{d}: la fecha tiene que ser AAAA-MM-DD')
+        for a in ('.jpg', '-320.avif', '-640.avif'):
+            if not (ESTATICOS / 'videos' / (v['id'] + a)).exists():
+                fallos.append(f'{d}: falta la miniatura estaticos/videos/{v["id"]}{a}')
+        tri(v['titulo'], d)
+    for i, x in enumerate(E['soma'], 1):
+        tri(x['titulo'], f'entrevistas.json · soma {i}')
+        tri(x['detalle'], f'entrevistas.json · soma {i}')
+    for x in E['invitado']:
+        tri(x['tema'], f'entrevistas.json · {x["programa"]}')
     for l in IDIOMAS:
-        T = {**TR['es'], **TR[l]}
-        s = traducir(plantilla, T, l)
-        s = re.sub(r'<html lang="[^"]*"', f'<html lang="{l}"', s, count=1)
-        s = re.sub(r'<!-- SEO:.*?<!-- /SEO -->', lambda m: cabecera_seo(l, T), s, count=1, flags=re.S)
-        s = re.sub(r'<!-- IDIOMAS -->.*?<!-- /IDIOMAS -->', lambda m: selector_idiomas(l), s, count=1, flags=re.S)
-        js = {x: {k: TR[x][k] for k in CLAVES_JS if k in TR[x]} for x in IDIOMAS}
-        s = re.sub(r'/\*I18N\*/.*?/\*/I18N\*/', lambda m: '/*I18N*/' + json.dumps(js, ensure_ascii=False) + '/*/I18N*/', s, count=1, flags=re.S)
-        if RUTA[l]:
-            s = re.sub(r'\b(src|href)="(?![a-z]+:|#|/|\.\./)([^"]+)"',
-                       lambda m: f'{m[1]}="../{m[2]}"' if not m[2].startswith(('./', 'ca/', 'en/')) else m[0], s)
-        destino = RAIZ / RUTA[l] / 'index.html'
-        destino.parent.mkdir(exist_ok=True)
-        destino.write_text(s, encoding='utf-8', newline='\n')
-        print('ok', destino.relative_to(RAIZ))
+        for k in ('titulo', 'descripcion', 'oficio', 'persona', 'imagen_alt'):
+            if not S['seo'][l].get(k):
+                fallos.append(f'sitio.json · seo {l}: falta «{k}»')
+    if fallos:
+        raise SystemExit('El contenido tiene errores. No se ha generado nada:\n- ' + '\n- '.join(fallos))
 
-    alternos = lambda: ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{x}" href="{url(x)}"/>' for x in IDIOMAS) + \
-        f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{WEB}"/>'
-    urls = ''.join(f'''
-  <url>
-    <loc>{url(l)}</loc>
-    <lastmod>{HOY}</lastmod>{alternos()}
-  </url>''' for l in IDIOMAS)
-    (RAIZ / 'sitemap.xml').write_text(
-        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-        f'xmlns:xhtml="http://www.w3.org/1999/xhtml">{urls}\n</urlset>\n', encoding='utf-8', newline='\n')
-    print('ok sitemap.xml')
+
+# ---------- Generar ----------
+
+def escribir(ruta, texto):
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    ruta.write_text(texto, encoding='utf-8', newline='\n')
+
+
+def construir(destino=None, hoy=None, borradores=False):
+    destino = destino or (PRIVADO / 'vista-previa' if borradores else PUBLICO)
+    hoy = hoy or date.today().isoformat()
+    S, T, V, E = (leer(CONTENIDO / f) for f in ('sitio.json', 'textos.json', 'videos.json', 'entrevistas.json'))
+    referencias = leer(CONTENIDO / 'referencias.json')
+    if borradores and (PRIVADO / 'referencias.json').exists():
+        referencias = {**leer(PRIVADO / 'referencias.json'), **referencias}
+    revisar_contenido(S, T, V, E)
+
+    interiores = [paginas.leer(f) for f in sorted((CONTENIDO / 'paginas').glob('*.md'))]
+    fallos = [x for p in interiores for x in paginas.revisar(p, referencias, publicar=True)]
+    if borradores:
+        nuevos = [paginas.leer(f) for f in sorted((PRIVADO / 'borradores').glob('*.md'))]
+        fallos += [x for p in nuevos for x in paginas.revisar(p, referencias, publicar=False)]
+        interiores += nuevos
+    rutas = [p['ruta'] for p in interiores]
+    fallos += [f'La dirección /{x}/ está repetida' for x in {x for x in rutas if rutas.count(x) > 1}]
+    if fallos:
+        raise SystemExit('Hay páginas con errores. No se ha generado nada:\n- ' + '\n- '.join(fallos))
+
+    if destino.exists():
+        shutil.rmtree(destino)
+    shutil.copytree(ESTATICOS, destino)
+    pieza = lambda n: (PLANTILLAS / n).read_text(encoding='utf-8')
+    base = pieza('estilos.css')
+    css = comprimir_css(base)
+    js = pieza('polilla.js')
+    escribir(destino / 'polilla.js', js)
+
+    simbolos = pieza('simbolos.svg').strip()
+    valores = {'nombre': S['persona']['nombre'], 'ciudad': S['persona']['ciudad'], 'correo': S['persona']['correo'], 'marca': S['marca'],
+               'canal': S['canal']['url'], 'canal_usuario': S['canal']['usuario']}
+    propias = {p['video']: p['ruta'] for p in interiores if p['tipo'] == 'video'}
+    pie = ''.join(f'<a class="etiqueta" href="/{p["ruta"]}/">{esc(p["pie"])}</a>' for p in interiores if p.get('pie'))
+    if any(p['tipo'] == 'video' for p in interiores):
+        pie += '<a class="etiqueta" href="/feed.xml">RSS</a>'
+        escribir(destino / 'feed.xml', canal_rss(S, interiores))
+
+    # Portada en cada idioma
+    orden = S.get('orden_propuesto') if borradores and S.get('orden_propuesto') else S['orden']
+    plantilla = ordenar(pieza('inicio.html'), orden)
+    ruta_fechas = CONTENIDO / 'fechas.json'
+    fechas = leer(ruta_fechas) if ruta_fechas.exists() else {}
+    destacadas = [x for x in E['invitado'] if x.get('destacada')]
+    resto = [x for x in E['invitado'] if not x.get('destacada')]
+    for l in IDIOMAS:
+        seo = S['seo'][l]
+        bloques = {
+            'simbolos': simbolos, 'play': PLAY, 'flecha': FLECHA, 'idiomas': selector_idiomas(S, l), 'pie': pie,
+            'temas': bloque_temas(V, T, l, propias), 'soma': bloque_soma(E, T, l),
+            'retrato': imagen('aleix', [320, 480, 640], '(max-width: 860px) 150px, 414px', 640, 800, llano(T['about.alt'][l]), ' fetchpriority="high"'),
+            'retrato_sobre': imagen('aleix-podcast', [320, 480, 640], '(max-width: 860px) 240px, 320px', 800, 1208, llano(T['about.alt'][l]), ' loading="lazy"'),
+            'franja': '\n        '.join(f'<li><a href="{esc(x["enlace"])}" target="_blank" rel="noopener">{esc(x["nombre"])}</a></li>' for x in E['franja']),
+            'invitado_destacado': bloque_invitado(destacadas, T, l), 'invitado_resto': bloque_invitado(resto, T, l),
+            'mas_entrevistas': marcado(T['ch.more'][l].replace('{n}', str(len(resto)))),
+            'conversaciones': '\n          '.join(
+                '<li>' + externo(x['enlace'], 'fila-col', f'<span class="n">{esc(x["nombre"])}</span><span class="f" aria-hidden="true">↗</span>') + '</li>'
+                for x in E['conversaciones']),
+            'redes': '\n            '.join(
+                f'<li><a href="{esc(r["url"])}" target="_blank" rel="noopener"><span class="red">{esc(r["nombre"])}</span><span class="usuario">{esc(r["usuario"])} {FLECHA}</span></a></li>'
+                for r in S['redes']),
+        }
+
+        def portada(fecha):
+            cab = cabeza(S, l, css, seo['titulo'], seo['descripcion'], S['web'] + RUTA[l], datos_estructurados(S, l, fecha), [('polilla.js', js)],
+                         alternos=IDIOMAS, robots='noindex, nofollow' if borradores else None)
+            return rellenar(plantilla, T, {**valores, 'idioma': l}, {**bloques, 'cabeza': cab}, l)
+
+        # La fecha de «última modificación» solo cambia si cambia la página
+        h = huella(portada(''), 16)
+        fecha = fechas.get(l, {}).get('fecha')
+        if fechas.get(l, {}).get('huella') != h:
+            fecha = hoy
+            if not borradores:
+                fechas[l] = {'huella': h, 'fecha': hoy}
+        escribir(destino / RUTA[l] / 'index.html', portada(fecha))
+
+    # Páginas interiores
+    if interiores:
+        css_pagina = comprimir_css(base + pieza('pagina.css'))
+        js_video = pieza('video.js')
+        molde = pieza('pagina.html')
+        temas = {t['id']: t['nombre'] for t in V['temas']}
+        if propias:
+            escribir(destino / 'video.js', js_video)
+        for p in interiores:
+            l, video = p['idioma'], p['tipo'] == 'video'
+            url = f'{S["web"]}{p["ruta"]}/'
+            ctx = {'marcado': marcado, 'esc': esc, 'play': PLAY, 'referencias': referencias, 'actualizado': dia(p['actualizado'])}
+            if video:
+                ctx.update(tema=marcado(temas[p['tema']][l]), duracion=duracion(int(p['segundos'])), fecha=dia(p['fecha']),
+                           imagen=imagen(f'videos/{p["video"]}', [320, 640], '(max-width: 800px) 100vw, 760px', 640, 360, '', ' fetchpriority="high"'))
+            cab = cabeza(S, l, css_pagina, f'{llano(p["titulo"])} | {S["marca"]}', p['descripcion'], url,
+                         paginas.datos_estructurados(p, S['web'], url, S['persona']['nombre'], llano), [('video.js', js_video)] if video else [],
+                         tipo='video.other' if video else 'article',
+                         imagen_og=(f'{S["web"]}videos/{p["video"]}.jpg', 640, 360, llano(p['titulo'])) if video else None,
+                         robots='noindex, nofollow' if borradores or p.get('buscadores') == 'no' else None,
+                         marcos='https://www.youtube-nocookie.com' if video else '')
+            html_pagina = rellenar(molde, T, {**valores, 'idioma': l, 'ruta_idioma': RUTA[l]},
+                                   {'cabeza': cab, 'simbolos': simbolos, 'play': PLAY, 'articulo': paginas.articulo(p, ctx), 'pie': pie}, l)
+            escribir(destino / p['ruta'] / 'index.html', html_pagina)
+
+    css404 = comprimir_css(pieza('error404.css'))
+    escribir(destino / '404.html', rellenar(pieza('error404.html'), T, valores, {'css': css404, 'politica': politica(css404)}, 'es'))
+    escribir(destino / 'sitemap.xml', mapa(S, fechas, [p for p in interiores if p.get('buscadores') != 'no']))
+    escribir(destino / 'llms.txt', resumen_ia(S, V, E))
+    if borradores:
+        escribir(destino / 'robots.txt', 'User-agent: *\nDisallow: /\n')
+    else:
+        nuevo = json.dumps(fechas, ensure_ascii=False, indent=2) + '\n'
+        if not ruta_fechas.exists() or ruta_fechas.read_text(encoding='utf-8') != nuevo:
+            escribir(ruta_fechas, nuevo)
+    return destino
+
+
+def servir(carpeta, puerto=8000):
+    import functools
+    import http.server
+    import webbrowser
+    manejador = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(carpeta))
+    with http.server.ThreadingHTTPServer(('127.0.0.1', puerto), manejador) as s:
+        print(f'Web abierta en http://127.0.0.1:{puerto}  (cierra esta ventana para terminar)')
+        webbrowser.open(f'http://127.0.0.1:{puerto}')
+        s.serve_forever()
 
 
 if __name__ == '__main__':
-    construir()
+    a = argparse.ArgumentParser(description='Genera la web de La Polilla de Darwin')
+    a.add_argument('--ver', action='store_true', help='abrirla en el navegador')
+    a.add_argument('--borradores', action='store_true', help='incluir los borradores privados (no se publica)')
+    a = a.parse_args()
+    try:
+        salida = construir(borradores=a.borradores)
+    except SystemExit as e:
+        print(e, file=sys.stderr)
+        sys.exit(1)
+    print(f'Web generada en {salida.relative_to(RAIZ)} ({sum(1 for f in salida.rglob("*") if f.is_file())} archivos)')
+    if a.ver:
+        servir(salida, 8001 if a.borradores else 8000)

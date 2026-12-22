@@ -1,0 +1,127 @@
+{
+  "web": "https://polilladedarwin.com/",
+  "marca": "La Polilla de Darwin",
+  "persona": {
+    "nombre": "Aleix Canamasas Font",
+    "nombre_pila": "Aleix",
+    "apellidos": "Canamasas Font",
+    "ciudad": "Barcelona",
+    "correo": "lapolilladedarwin@gmail.com",
+    "formacion": [
+      "Universitat de Vic - Universitat Central de Catalunya (UVic)",
+      "Universitat de Barcelona (UB)",
+      "Universitat Autònoma de Barcelona (UAB)"
+    ]
+  },
+  "canal": {
+    "usuario": "@polilladedarwin",
+    "url": "https://www.youtube.com/@polilladedarwin",
+    "id": "UCHUc2XRflAXcy32DsILspuQ"
+  },
+  "redes": [
+    {
+      "nombre": "YouTube",
+      "usuario": "@polilladedarwin",
+      "url": "https://www.youtube.com/@polilladedarwin"
+    },
+    {
+      "nombre": "Instagram",
+      "usuario": "@polilladedarwin",
+      "url": "https://www.instagram.com/polilladedarwin/"
+    },
+    {
+      "nombre": "TikTok",
+      "usuario": "@polilladedarwin",
+      "url": "https://www.tiktok.com/@polilladedarwin"
+    },
+    {
+      "nombre": "X",
+      "usuario": "@polilladedarwin",
+      "url": "https://x.com/polilladedarwin"
+    },
+    {
+      "nombre": "LinkedIn",
+      "usuario": "Aleix Canamasas Font",
+      "url": "https://es.linkedin.com/in/aleix-canamasas-font-b9b039157"
+    }
+  ],
+  "seo": {
+    "es": {
+      "titulo": "Aleix Canamasas Font · Biólogo y divulgador | La Polilla de Darwin",
+      "descripcion": "Aleix Canamasas Font, biólogo y divulgador científico. Vídeos sobre evolución humana, amor y pareja, poder y naturaleza en el canal La Polilla de Darwin.",
+      "oficio": "Biólogo y divulgador científico",
+      "persona": "Biólogo especializado en antropología biológica y psicología evolucionista. Divulga sobre evolución humana, pareja, poder y naturaleza en YouTube como La Polilla de Darwin y es cofundador del programa SOMA.",
+      "temas": [
+        "Biología evolutiva",
+        "Antropología biológica",
+        "Psicología evolucionista",
+        "Evolución humana",
+        "Comportamiento humano",
+        "Selección sexual",
+        "Relaciones de pareja",
+        "Divulgación científica"
+      ],
+      "imagen_alt": "Aleix Canamasas Font, biólogo y divulgador · La Polilla de Darwin",
+      "idioma": "Idioma"
+    },
+    "ca": {
+      "titulo": "Aleix Canamasas Font · Biòleg i divulgador | La Polilla de Darwin",
+      "descripcion": "Aleix Canamasas Font, biòleg i divulgador científic. Vídeos sobre evolució humana, amor i parella, poder i natura al canal La Polilla de Darwin.",
+      "oficio": "Biòleg i divulgador científic",
+      "persona": "Biòleg especialitzat en antropologia biològica i psicologia evolucionista. Divulga sobre evolució humana, parella, poder i natura a YouTube com a La Polilla de Darwin i és cofundador del programa SOMA.",
+      "temas": [
+        "Biologia evolutiva",
+        "Antropologia biològica",
+        "Psicologia evolucionista",
+        "Evolució humana",
+        "Comportament humà",
+        "Selecció sexual",
+        "Relacions de parella",
+        "Divulgació científica"
+      ],
+      "imagen_alt": "Aleix Canamasas Font, biòleg i divulgador · La Polilla de Darwin",
+      "idioma": "Idioma"
+    },
+    "en": {
+      "titulo": "Aleix Canamasas Font · Biologist and science communicator | La Polilla de Darwin",
+      "descripcion": "Aleix Canamasas Font, biologist and science communicator from Barcelona. Videos (in Spanish) on human evolution, love and relationships, power and nature.",
+      "oficio": "Biologist and science communicator",
+      "persona": "Biologist specialising in biological anthropology and evolutionary psychology. He explains human evolution, relationships, power and nature on YouTube as La Polilla de Darwin and is a co-founder of the SOMA show.",
+      "temas": [
+        "Evolutionary biology",
+        "Biological anthropology",
+        "Evolutionary psychology",
+        "Human evolution",
+        "Human behaviour",
+        "Sexual selection",
+        "Romantic relationships",
+        "Science communication"
+      ],
+      "imagen_alt": "Aleix Canamasas Font, biologist and science communicator · La Polilla de Darwin",
+      "idioma": "Language"
+    }
+  },
+  "soma": {
+    "nombre": "SOMA",
+    "url": "https://somaprograma.com/",
+    "canal": "https://www.youtube.com/@SOMAprograma"
+  },
+  "orden": [
+    "videos",
+    "sobre-mi",
+    "soma",
+    "charlas",
+    "el-nombre",
+    "apoyame",
+    "contacto"
+  ],
+  "orden_propuesto": [
+    "videos",
+    "el-nombre",
+    "sobre-mi",
+    "soma",
+    "charlas",
+    "apoyame",
+    "contacto"
+  ]
+}

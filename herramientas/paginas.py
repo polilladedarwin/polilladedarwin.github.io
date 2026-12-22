@@ -1,0 +1,199 @@
+"""Páginas interiores a partir de archivos .md: vídeos con capítulos y fuentes, artículos y textos largos.
+
+Cada archivo empieza con unas líneas «clave: valor», después una línea con --- y luego el texto:
+
+  tipo: video                    (o «texto»)
+  ruta: videos/mi-video          (dirección: polilladedarwin.com/videos/mi-video/)
+  titulo: …
+  descripcion: …                 (lo que se ve en los buscadores)
+  idioma: es
+  estado: borrador               (borrador → revisado → aprobado; solo se publica lo aprobado)
+  actualizado: 2026-12-21
+  video: EV5StmyBZJk             (solo en los vídeos, igual que tema, fecha y segundos)
+
+El texto admite: ## título, ### subtítulo, - listas, > citas, Término :: definición, **negrita**, *cursiva*
+y [enlaces](https://…). Dos apartados tienen formato propio:
+
+  ## Capítulos      01:29 Estrategias reproductivas      (con [opinión] al final si toca)
+  ## Fuentes        - Autor (año). Título. Revista. doi:10.xxxx/yyyy
+"""
+import re
+
+ESTADOS = ('borrador', 'revisado', 'aprobado')
+PENDIENTE = re.compile(r'\[(?:por completar|completar|pendiente)[^\]]*\]', re.I)
+DOI = re.compile(r'\s*(?:doi:\s*|https://doi\.org/)(10\.\d{4,9}/[^\s]+?)\.?$')
+AVISOS = {
+    'correction': 'Tiene una corrección publicada', 'corrigendum': 'Tiene una corrección publicada', 'erratum': 'Tiene una errata publicada',
+    'retraction': 'Artículo retirado por la revista: no debería usarse como prueba', 'withdrawal': 'Artículo retirado: no debería usarse como prueba',
+    'expression_of_concern': 'La revista ha publicado una advertencia sobre este artículo',
+}
+
+
+def segundos(t):
+    total = 0
+    for parte in t.split(':'):
+        total = total * 60 + int(parte)
+    return total
+
+
+def leer(ruta):
+    cabecera, corte, cuerpo = ruta.read_text(encoding='utf-8').partition('\n---\n')
+    if not corte:
+        raise SystemExit(f'{ruta.name}: falta la línea --- que separa los datos del texto')
+    p = {'archivo': ruta.name, 'cuerpo': cuerpo.strip()}
+    for linea in cabecera.splitlines():
+        if linea.strip():
+            clave, dos, valor = linea.partition(':')
+            if not dos:
+                raise SystemExit(f'{ruta.name}: no entiendo la línea «{linea}»')
+            p[clave.strip()] = valor.strip()
+    return p
+
+
+def revisar(p, referencias, publicar):
+    """Lista de problemas. Lo que se publica pasa un control más estricto que un borrador."""
+    f, n = [], p['archivo']
+    for k in ('tipo', 'ruta', 'titulo', 'descripcion', 'idioma', 'estado', 'actualizado'):
+        if not p.get(k):
+            f.append(f'{n}: falta «{k}»')
+    if f:
+        return f
+    if not re.fullmatch(r'[a-z0-9-]+(/[a-z0-9-]+)*', p['ruta']):
+        f.append(f'{n}: la ruta solo puede llevar minúsculas sin acento, números, guiones y /')
+    if p['estado'] not in ESTADOS:
+        f.append(f'{n}: estado «{p["estado"]}» desconocido')
+    if p['tipo'] == 'video':
+        for k in ('video', 'fecha', 'segundos', 'tema'):
+            if not p.get(k):
+                f.append(f'{n}: falta «{k}»')
+        if p.get('segundos'):
+            ts = [segundos(t) for t, _, _ in capitulos(p)]
+            if ts and ts[0] != 0:
+                f.append(f'{n}: el primer capítulo tiene que empezar en 00:00')
+            if ts != sorted(set(ts)):
+                f.append(f'{n}: los capítulos están desordenados o repetidos')
+            f += [f'{n}: el capítulo «{t} {x}» empieza después del final del vídeo' for t, x, _ in capitulos(p) if segundos(t) >= int(p['segundos'])]
+    if publicar:
+        if p['estado'] != 'aprobado':
+            f.append(f'{n}: está en contenido/paginas pero su estado es «{p["estado"]}». Solo se publica lo aprobado')
+        if not p.get('revisado_por') or not p.get('revisado'):
+            f.append(f'{n}: para publicar hace falta «revisado_por» y «revisado» (fecha)')
+        if PENDIENTE.search(p['cuerpo'] + p['titulo'] + p['descripcion']):
+            f.append(f'{n}: quedan partes marcadas como pendientes')
+        f += [f'{n}: la fuente doi:{d} no está comprobada. Ejecuta herramientas/referencias.py' for d in dois(p) if d not in referencias]
+    return f
+
+
+def apartados(p):
+    """Divide el texto en (título, contenido). El primero no tiene título."""
+    trozos = re.split(r'(?m)^## +(.+)$', p['cuerpo'])
+    return [('', trozos[0].strip())] + [(trozos[i].strip(), trozos[i + 1].strip()) for i in range(1, len(trozos), 2)]
+
+
+def capitulos(p):
+    for titulo, texto in apartados(p):
+        if titulo.lower().startswith('capítulos'):
+            return [(m[1], m[2].strip(), m[3]) for m in re.finditer(r'(?m)^(\d{1,2}:\d{2}(?::\d{2})?)\s+(.+?)(?:\s+\[(opinión|debate|hipótesis)\])?$', texto)]
+    return []
+
+
+def lineas_fuentes(p):
+    for titulo, texto in apartados(p):
+        if titulo.lower().startswith('fuentes'):
+            return [x[2:].strip() for x in texto.splitlines() if x.startswith('- ')]
+    return []
+
+
+def dois(p):
+    return [m[1] for m in map(DOI.search, lineas_fuentes(p)) if m]
+
+
+def bloques(texto, marcado):
+    """Texto con marcas sencillas → HTML."""
+    salida = []
+    for b in re.split(r'\n\s*\n', texto):
+        L = [x.rstrip() for x in b.strip().splitlines()]
+        if not L:
+            continue
+        if L[0].startswith('### '):
+            salida.append(f'<h3>{marcado(L[0][4:])}</h3>')
+            L = L[1:]
+            if not L:
+                continue
+        if all(x.startswith('- ') for x in L):
+            salida.append('<ul>' + ''.join(f'<li>{marcado(x[2:])}</li>' for x in L) + '</ul>')
+        elif all(re.match(r'\d+\. ', x) for x in L):
+            salida.append('<ol>' + ''.join(f'<li>{marcado(re.sub(r"^\d+\. ", "", x))}</li>' for x in L) + '</ol>')
+        elif all(' :: ' in x for x in L):
+            salida.append('<dl>' + ''.join('<dt>{}</dt><dd>{}</dd>'.format(*map(marcado, x.split(' :: ', 1))) for x in L) + '</dl>')
+        elif all(x.startswith('> ') for x in L):
+            salida.append(f'<blockquote class="filosofia">{marcado(" ".join(x[2:] for x in L))}</blockquote>')
+        else:
+            salida.append(f'<p>{marcado(" ".join(L))}</p>')
+    return '\n'.join(salida)
+
+
+def fuentes_html(p, referencias, marcado):
+    salida = []
+    for linea in lineas_fuentes(p):
+        m = DOI.search(linea)
+        if not m:
+            salida.append(f'<li>{marcado(linea)}</li>')
+            continue
+        avisos = ''
+        for a in referencias.get(m[1], {}).get('avisos', []):
+            enlace = f' <a href="https://doi.org/{a["doi"]}" target="_blank" rel="noopener">Ver ({a["anio"]})</a>' if a.get('doi') else ''
+            avisos += f'<span class="alerta">{AVISOS.get(a["tipo"], "La revista ha publicado una actualización")}.{enlace}</span>'
+        salida.append(f'<li>{marcado(DOI.sub("", linea))} <a href="https://doi.org/{m[1]}" target="_blank" rel="noopener">doi.org/{m[1]}</a>{avisos}</li>')
+    return '<ol class="fuentes">' + '\n'.join(salida) + '</ol>'
+
+
+def articulo(p, ctx):
+    """HTML del contenido principal. ctx trae marcado, imagen, play, referencias, tema y duración ya formateada."""
+    marcado, h = ctx['marcado'], []
+    if p['estado'] != 'aprobado':
+        h.append('<p class="borrador"><strong>Borrador.</strong> Esta página solo existe en tu ordenador. No está publicada ni la ven los buscadores.</p>')
+    migas = '<a href="/">Inicio</a>' + (' › <a href="/#videos">Vídeos</a>' if p['tipo'] == 'video' else '')
+    h.append(f'<nav class="migas" aria-label="Estás en">{migas}</nav>')
+    h.append(f'<h1>{marcado(p["titulo"])}</h1>')
+    if p['tipo'] == 'video':
+        h.append(f'<p class="datos">{ctx["tema"]} · {ctx["duracion"]} · Publicado el {ctx["fecha"]} · Página actualizada el {ctx["actualizado"]}</p>')
+        h.append(f'<a class="reproductor" href="https://www.youtube.com/watch?v={p["video"]}" data-video="{p["video"]}" data-titulo="{ctx["esc"](p["titulo"])}">'
+                 f'{ctx["imagen"]}{ctx["play"]}<span class="oculto">Reproducir el vídeo</span></a>')
+        h.append('<p class="datos">Al pulsar, el vídeo se carga desde YouTube (Google), que recibe datos de tu visita.</p>')
+    else:
+        h.append(f'<p class="datos">Actualizado el {ctx["actualizado"]}</p>')
+    h.append('<div class="cuerpo">')
+    for titulo, texto in apartados(p):
+        if titulo:
+            h.append(f'<h2>{marcado(titulo)}</h2>')
+        if titulo.lower().startswith('capítulos'):
+            filas = ''.join(
+                f'<li><a href="https://www.youtube.com/watch?v={p["video"]}&amp;t={segundos(t)}s" data-t="{segundos(t)}"><span class="t">{t}</span><span class="n">{marcado(x)}</span>'
+                + (f'<span class="sello">{s}</span>' if s else '') + '</a></li>' for t, x, s in capitulos(p))
+            h.append(f'<ol class="capitulos">{filas}</ol>')
+        elif titulo.lower().startswith('fuentes'):
+            previas = '\n\n'.join(b for b in re.split(r'\n\s*\n', texto) if not b.startswith('- '))
+            if previas:
+                h.append(bloques(previas, marcado))
+            h.append(fuentes_html(p, ctx['referencias'], marcado))
+        elif texto:
+            h.append(bloques(texto, marcado))
+    h.append('</div>')
+    return '\n'.join(h)
+
+
+def datos_estructurados(p, web, url, persona, llano):
+    migas = [('Inicio', web)] + ([('Vídeos', web + '#videos')] if p['tipo'] == 'video' else []) + [(llano(p['titulo']), url)]
+    grafo = [{'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': n, 'item': u} for i, (n, u) in enumerate(migas, 1)]}]
+    if p['tipo'] == 'video':
+        s, v = int(p['segundos']), p['video']
+        grafo.append({
+            '@type': 'VideoObject', '@id': url + '#video', 'name': llano(p['titulo']), 'description': p['descripcion'], 'url': url,
+            'thumbnailUrl': [f'{web}videos/{v}.jpg'], 'uploadDate': p['fecha'], 'duration': f'PT{s // 60}M{s % 60}S',
+            'embedUrl': f'https://www.youtube.com/embed/{v}', 'inLanguage': p['idioma'], 'dateModified': p['actualizado'],
+            'author': {'@type': 'Person', '@id': web + '#aleix', 'name': persona}, 'sameAs': f'https://www.youtube.com/watch?v={v}',
+            'citation': [{'@type': 'CreativeWork', 'name': llano(DOI.sub('', x)), **({'sameAs': 'https://doi.org/' + DOI.search(x)[1]} if DOI.search(x) else {})} for x in lineas_fuentes(p)] or None,
+        })
+        grafo[-1] = {k: x for k, x in grafo[-1].items() if x is not None}
+    return {'@context': 'https://schema.org', '@graph': grafo}
