@@ -26,7 +26,9 @@ Es una web estática: archivos ya hechos que cualquier alojamiento puede servir.
 
 **Cambiar el orden de las secciones.** `orden` en `contenido/sitio.json`.
 
-**Crear una página** (vídeo con capítulos y fuentes, o texto largo). Un archivo `.md` en `privado/borradores/`; el formato está explicado al principio de `herramientas/paginas.py`. Cuando Aleix la aprueba: `estado: aprobado`, `revisado` y `revisado_por`, y se mueve a `contenido/paginas/`.
+**Crear una página** (vídeo con capítulos y fuentes, o texto largo). Un archivo `.md` en `privado/borradores/`; el formato está explicado al principio de `herramientas/paginas.py`. `comprobar.py --borradores` le pasa las mismas pruebas que si ya estuviera publicada, sin tocar nada. Cuando Aleix la aprueba: `estado: aprobado`, `revisado` y `revisado_por`, se mueve a `contenido/paginas/` y se ejecuta `referencias.py`.
+
+En «Fuentes del vídeo» va solo lo que cita el vídeo. Las críticas o estudios posteriores van en «Qué está en debate», con enlace al original.
 
 Después de cualquier cambio: `python herramientas/comprobar.py`.
 
@@ -36,7 +38,7 @@ Después de cualquier cambio: `python herramientas/comprobar.py`.
 |---|---|
 | `construir.py --ver` | Generar la web y verla en el ordenador |
 | `construir.py --borradores --ver` | Lo mismo con los borradores |
-| `comprobar.py` | Pruebas: enlaces, privacidad, seguridad, idiomas, accesibilidad, peso, buscadores. Con `--enlaces`, también los externos |
+| `comprobar.py` | Pruebas: enlaces, privacidad, seguridad, idiomas, accesibilidad, peso, buscadores. Con `--enlaces`, también los externos; con `--borradores`, ensaya la publicación de los borradores completos |
 | `referencias.py` | Comprueba en Crossref que cada DOI existe, es el que toca y no está corregido ni retirado |
 | `estado.py` | Panel de salud: web, dominio, certificado, vídeos, copias |
 | `copia.py` | Copia de seguridad que se prueba restaurándose |

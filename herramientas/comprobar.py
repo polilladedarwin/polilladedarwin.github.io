@@ -2,6 +2,8 @@
 
   python herramientas/comprobar.py             pruebas sin conexión (unos segundos)
   python herramientas/comprobar.py --enlaces   además abre todos los enlaces externos
+  python herramientas/comprobar.py --borradores   ensayo: las mismas pruebas, como si los borradores completos
+                                                  ya estuvieran aprobados. No toca nada ni publica nada
 
 No necesita instalar nada. Cada fallo grave que aparezca debería acabar aquí como una prueba nueva.
 """
@@ -11,6 +13,7 @@ import gzip
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -18,6 +21,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -333,8 +337,12 @@ def _(c):
 @prueba('Todos los caracteres están en las fuentes de la web')
 def _(c):
     cubiertos = set((RAIZ / 'herramientas/fuentes-caracteres.txt').read_text(encoding='utf-8')) | set(' \n\t\xa0↗→')
-    faltan = {x for p in c.paginas.values() for x in ''.join(p.texto)} - cubiertos
-    return [f'no hay letra para «{x}» (U+{ord(x):04X}): se vería con otra tipografía' for x in sorted(faltan)]
+    griego = {chr(x) for x in range(0x391, 0x3CA)}   # en un archivo aparte que la portada no carga
+    f = []
+    for n, p in c.paginas.items():
+        faltan = set(''.join(p.texto)) - cubiertos - (griego if 'griego.woff2' in ''.join(p.estilos) else set())
+        f += [f'{n}: no hay letra para «{x}» (U+{ord(x):04X}); se vería con otra tipografía' for x in sorted(faltan)]
+    return f
 
 
 @prueba('Ninguna referencia científica está sin comprobar')
@@ -407,6 +415,7 @@ def _(c):
         ('publicar un borrador', p(estado='borrador'), 'Solo se publica lo aprobado'),
         ('dejar algo por completar', p(cuerpo='NIF [completar: NIF]'), 'pendientes'),
         ('una fuente sin comprobar', p(cuerpo='## Fuentes\n\n- Autor (2020). Título. doi:10.1234/abc'), 'no está comprobada'),
+        ('una fuente sin comprobar dentro del texto', p(cuerpo='Lo discute [Autor (2020)](https://doi.org/10.1234/abc).'), 'no está comprobada'),
         ('una ruta con acentos', p(ruta='vídeos/x'), 'la ruta solo puede'),
     ]
     f = [f'no detecta {n}' for n, x, busca in casos if not any(busca in y for y in paginas.revisar(x, {}, publicar=True))]
@@ -472,16 +481,41 @@ def enlaces(c):
     return [f'{u}: {r[1]}' for u, r in res.items() if r and r[0] == 'roto']
 
 
+def ensayo(carpeta):
+    """Copia contenido/ en una carpeta temporal, con los borradores completos como si Aleix los hubiera aprobado."""
+    contenido, dentro, fuera = carpeta / 'contenido', [], []
+    shutil.copytree(construir.CONTENIDO, contenido)
+    (contenido / 'paginas').mkdir(exist_ok=True)
+    for b in sorted((construir.PRIVADO / 'borradores').glob('*.md')):
+        texto = b.read_text(encoding='utf-8')
+        if paginas.PENDIENTE.search(texto):
+            fuera.append(b.name)
+            continue
+        texto = re.sub(r'(?m)^estado: .*$', f'estado: aprobado\nrevisado: {date.today()}\nrevisado_por: Ensayo', texto, count=1)
+        construir.escribir(contenido / 'paginas' / b.name, texto)
+        dentro.append(b.name)
+    registro = {**construir.leer(referencias.REGISTRO_PRIVADO), **construir.leer(referencias.REGISTRO)}
+    construir.escribir(contenido / 'referencias.json', json.dumps(registro, ensure_ascii=False))
+    construir.CONTENIDO = referencias.CONTENIDO = contenido
+    construir.PUBLICO, referencias.REGISTRO = carpeta / 'publico', contenido / 'referencias.json'
+    print(f'Ensayo, sin tocar ni publicar nada. Como si estuvieran aprobados: {", ".join(dentro) or "ninguno"}')
+    print(f'Fuera del ensayo porque les faltan datos: {", ".join(fuera) or "ninguno"}\n')
+
+
 def main():
     a = argparse.ArgumentParser(description='Comprueba la web antes de publicarla')
     a.add_argument('--enlaces', action='store_true', help='abrir también los enlaces externos')
+    a.add_argument('--borradores', action='store_true', help='ensayar la publicación de los borradores completos')
     a = a.parse_args()
+    temporal = tempfile.TemporaryDirectory()
+    if a.borradores:
+        ensayo(Path(temporal.name))
     try:
         c = Contexto()
     except SystemExit as e:
         print(e, file=sys.stderr)
         return 1
-    if c.fechas_antes != c.fechas_despues:
+    if c.fechas_antes != c.fechas_despues and not a.borradores:
         # No impide publicar: así se puede editar el contenido desde la web de GitHub
         print('· contenido/fechas.json se ha actualizado. Si trabajas en tu ordenador, guárdalo también\n')
     pruebas = PRUEBAS + ([('Los enlaces externos funcionan', enlaces)] if a.enlaces else [])

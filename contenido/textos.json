@@ -438,5 +438,10 @@
     "es": "Capítulos y fuentes",
     "ca": "Capítols i fonts (en castellà)",
     "en": "Chapters and sources (in Spanish)"
+  },
+  "vid.resumen": {
+    "es": "Resumen y fuentes",
+    "ca": "Resum i fonts (en castellà)",
+    "en": "Summary and sources (in Spanish)"
   }
 }

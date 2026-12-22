@@ -68,10 +68,13 @@ def citas(borradores=False):
     """{doi: (texto de la cita o None, dónde aparece)}: lo publicado o, aparte, los borradores."""
     salida = {}
     for f in sorted((PRIVADO / 'borradores' if borradores else CONTENIDO / 'paginas').glob('*.md')):
-        for linea in paginas.lineas_fuentes(paginas.leer(f)):
+        p = paginas.leer(f)
+        for linea in paginas.lineas_fuentes(p):
             m = paginas.DOI.search(linea)
             if m:
                 salida[m[1]] = (paginas.DOI.sub('', linea), f.name)
+        for doi in paginas.dois(p, todos=True):
+            salida.setdefault(doi, (None, f.name))
     if not borradores:
         for clave, x in leer(CONTENIDO / 'textos.json').items():
             for doi in re.findall(r'https://doi\.org/(10\.[^)\s]+)', ' '.join(x.values())):

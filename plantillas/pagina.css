@@ -1,4 +1,5 @@
 /* Páginas interiores: vídeos con fuentes, artículos y textos largos. Se añade a estilos.css. */
+@font-face { font-family: "Source Serif 4"; src: url("/fuentes/source-serif-4-griego.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; unicode-range: U+0370-03FF; }
 .articulo { max-width: 760px; padding: clamp(32px, 6vw, 72px) 0 clamp(52px, 7vw, 92px); }
 .migas { font-size: .85rem; color: var(--gris); }
 .migas a { text-underline-offset: 3px; }
@@ -22,7 +23,12 @@
 .capitulos a { display: flex; gap: 18px; padding: 11px 0; text-decoration: none; }
 .capitulos a:hover .n { color: var(--naranja-texto); text-decoration: underline; text-underline-offset: 3px; }
 .capitulos .t { flex: none; width: 4.2em; font-variant-numeric: tabular-nums; color: var(--gris); }
-.sello { align-self: center; margin-left: auto; padding: 2px 9px; font-size: .68rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gris); border: 1px solid var(--linea); white-space: nowrap; }
+.sello { align-self: center; font-family: var(--sans); margin-left: auto; padding: 2px 9px; font-size: .68rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gris); border: 1px solid var(--linea); white-space: nowrap; }
+.articulo .cuerpo > p:first-child, .articulo .cuerpo > ul:first-child li { font-size: 1.32rem; line-height: 1.45; }
+.articulo .aviso-yt { margin-top: 10px; }
+.articulo .cuerpo { margin-top: 30px; }
+.articulo blockquote { margin: 1.5em 0 0; }
+.articulo .mas { margin-top: 10px; }
 .articulo .fuentes { list-style: decimal; }
 .fuentes li { font-size: .95rem; line-height: 1.55; overflow-wrap: anywhere; }
 .alerta { display: block; margin-top: 4px; padding-left: 10px; font-size: .88rem; border-left: 2px solid var(--naranja); }
@@ -32,3 +38,10 @@
 .articulo dd { margin: 0; }
 @media (max-width: 460px) { .articulo dl { grid-template-columns: 1fr; gap: 2px; } .articulo dd { margin-bottom: 10px; } .capitulos a { gap: 10px; } }
 .lema + .base { margin-top: 36px; }
+.relacionados ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 20px; margin: 22px 0 0; padding: 0; list-style: none; }
+.articulo .relacionados li + li { margin: 0; }
+.relacionados .miniatura .play { width: 28px; height: 20px; right: 6px; bottom: 6px; }
+.relacionados .video-titulo { font-size: .98rem; }
+.relacionados .acciones { margin-top: 30px; }
+.articulo .revision { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--linea); }
+@media (max-width: 860px) { .relacionados ul { grid-template-columns: minmax(0, 1fr); gap: 16px; } }

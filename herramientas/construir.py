@@ -113,12 +113,16 @@ def externo(url, clase, dentro):
 
 
 def bloque_temas(V, T, l, propias):
-    """propias: {id de YouTube: ruta} de los vídeos que ya tienen página con sus fuentes."""
+    """propias: {id de YouTube: página} de los vídeos que ya tienen la suya, con sus fuentes."""
     columnas = []
     for t in V['temas']:
         videos = ''
         for v in (v for v in V['videos'] if v['tema'] == t['id']):
-            fuentes = f'<a class="ver-fuentes" href="/{propias[v["id"]]}/">{marcado(T["vid.pagina"][l])}</a>' if v['id'] in propias else ''
+            fuentes = ''
+            if v['id'] in propias:
+                texto = T['vid.pagina' if paginas.capitulos(propias[v['id']]) else 'vid.resumen'][l]
+                fuentes = f'<a class="ver-fuentes" href="/{propias[v["id"]]["ruta"]}/">{marcado(texto)}<span class="oculto">: {marcado(v["titulo"][l])}</span></a>'
+                v = {**v, 'bibliografia': False}   # ya lo dice el enlace
             videos += f'\n            <li>{externo("https://www.youtube.com/watch?v=" + v["id"], "video", tarjeta(v, T, l))}{fuentes}</li>'
         columnas.append(f'''<div class="tema-col" id="tema-{t['id']}">
           <h3>{marcado(t['nombre'][l])}</h3>
@@ -134,6 +138,24 @@ def tarjeta(v, T, l):
     datos += [duracion(v['segundos']), v['fecha'][:4]] + ([T['vid.biblio'][l]] if v.get('bibliografia') else [])
     return (f'<span class="miniatura">{img}{PLAY}</span><span class="video-texto"><span class="video-titulo">{marcado(v["titulo"][l])}</span>'
             f'<span class="video-datos">{marcado(" · ".join(datos))}</span></span>')
+
+
+def bloque_relacionados(p, S, V, T, l, propias):
+    """«Sigue por aquí»: hasta tres vídeos, primero los del mismo tema y los que ya tienen página."""
+    otros = [v for v in V['videos'] if v['id'] != p['video']]
+    otros.sort(key=lambda v: (v['tema'] != p['tema'], v['id'] not in propias))
+    fichas = ''
+    for v in otros[:3]:
+        dentro = tarjeta(v, T, l)
+        ficha = f'<a class="video" href="/{propias[v["id"]]["ruta"]}/">{dentro}</a>' if v['id'] in propias else externo('https://www.youtube.com/watch?v=' + v['id'], 'video', dentro)
+        fichas += f'\n    <li>{ficha}</li>'
+    suscribirse = externo(S['canal']['url'] + '?sub_confirmation=1', 'boton yt', f'{PLAY}<span>{marcado(T["vid.sub"][l])}</span>')
+    return f'''<section class="relacionados">
+  <h2>Sigue por aquí</h2>
+  <ul>{fichas}
+  </ul>
+  <p class="acciones">{suscribirse}</p>
+</section>'''
 
 
 def boton_ver(url, T, l, de, clave=None):
@@ -209,11 +231,13 @@ def politica(css, marcos=''):
             + (f'frame-src {marcos}; ' if marcos else '') + "base-uri 'none'; form-action 'none'")
 
 
-def cabeza(S, l, css, titulo, descripcion, url, ld, scripts, tipo='profile', alternos=(), imagen_og=None, robots=None, marcos=''):
+def cabeza(S, l, css, titulo, descripcion, url, ld, scripts, tipo='profile', alternos=(), imagen_og=None, robots=None, marcos='', rss=False):
     web, seo = S['web'], S['seo'][l]
     enlaces = ''.join(f'<link rel="alternate" hreflang="{x}" href="{web + RUTA[x]}">\n' for x in alternos)
     if alternos:
         enlaces += f'<link rel="alternate" hreflang="x-default" href="{web}">\n'
+    if rss:
+        enlaces += f'<link rel="alternate" type="application/atom+xml" title="{esc(S["marca"])}" href="/feed.xml">\n'
     otros = ''.join(f'<meta property="og:locale:alternate" content="{LOCALE[x]}">\n' for x in alternos if x != l)
     perfil = (f'<meta property="profile:first_name" content="{esc(S["persona"]["nombre_pila"])}">\n'
               f'<meta property="profile:last_name" content="{esc(S["persona"]["apellidos"])}">\n') if tipo == 'profile' else ''
@@ -303,7 +327,7 @@ def canal_rss(S, interiores):
 '''
 
 
-def resumen_ia(S, V, E):
+def resumen_ia(S, V, E, propias):
     """llms.txt: resumen en texto. Google no lo usa; otros asistentes pueden leerlo. Sale solo de contenido/."""
     p, seo, web = S['persona'], S['seo'], S['web']
     lineas = [f'# {S["marca"]} · {p["nombre"]}', '', f'> {seo["es"]["persona"]}', '', '## Datos', '',
@@ -313,7 +337,9 @@ def resumen_ia(S, V, E):
     lineas += [f'- [{r["nombre"]}]({r["url"]})' for r in S['redes']]
     for t in V['temas']:
         lineas += ['', f'## Vídeos · {t["nombre"]["es"]}', '']
-        lineas += [f'- [{llano(v["titulo"]["es"])}](https://www.youtube.com/watch?v={v["id"]}) ({v["fecha"][:4]})' for v in V['videos'] if v['tema'] == t['id']]
+        for v in (v for v in V['videos'] if v['tema'] == t['id']):
+            fuentes = f'. Con sus fuentes: {web}{propias[v["id"]]["ruta"]}/' if v['id'] in propias else ''
+            lineas.append(f'- [{llano(v["titulo"]["es"])}](https://www.youtube.com/watch?v={v["id"]}) ({v["fecha"][:4]}){fuentes}')
     lineas += ['', '## Entrevistas como invitado', '']
     lineas += [f'- {x["programa"]}: {llano(x["tema"]["es"])}. ' + ' '.join(x['enlaces']) for x in E['invitado']]
     lineas += ['', '## In English', '', seo['en']['persona'], '']
@@ -399,6 +425,9 @@ def construir(destino=None, hoy=None, borradores=False):
         interiores += nuevos
     rutas = [p['ruta'] for p in interiores]
     fallos += [f'La dirección /{x}/ está repetida' for x in {x for x in rutas if rutas.count(x) > 1}]
+    ficha = {v['id']: v for v in V['videos']}
+    fallos += [f'{p["archivo"]}: «{k}» dice {p.get(k)} y en videos.json es {ficha[p["video"]][k]}' for p in interiores if p.get('video') in ficha
+               for k in ('tema', 'fecha', 'segundos') if str(ficha[p['video']][k]) != p.get(k)]
     if fallos:
         raise SystemExit('Hay páginas con errores. No se ha generado nada:\n- ' + '\n- '.join(fallos))
 
@@ -414,9 +443,10 @@ def construir(destino=None, hoy=None, borradores=False):
     simbolos = pieza('simbolos.svg').strip()
     valores = {'nombre': S['persona']['nombre'], 'ciudad': S['persona']['ciudad'], 'correo': S['persona']['correo'], 'marca': S['marca'],
                'canal': S['canal']['url'], 'canal_usuario': S['canal']['usuario']}
-    propias = {p['video']: p['ruta'] for p in interiores if p['tipo'] == 'video'}
+    propias = {p['video']: p for p in interiores if p['tipo'] == 'video'}
     pie = ''.join(f'<a class="etiqueta" href="/{p["ruta"]}/">{esc(p["pie"])}</a>' for p in interiores if p.get('pie'))
-    if any(p['tipo'] == 'video' for p in interiores):
+    rss = bool(propias)
+    if rss:
         pie += '<a class="etiqueta" href="/feed.xml">RSS</a>'
         escribir(destino / 'feed.xml', canal_rss(S, interiores))
 
@@ -447,7 +477,7 @@ def construir(destino=None, hoy=None, borradores=False):
 
         def portada(fecha):
             cab = cabeza(S, l, css, seo['titulo'], seo['descripcion'], S['web'] + RUTA[l], datos_estructurados(S, l, fecha), [('polilla.js', js)],
-                         alternos=IDIOMAS, robots='noindex, nofollow' if borradores else None)
+                         alternos=IDIOMAS, robots='noindex, nofollow' if borradores else None, rss=rss)
             return rellenar(plantilla, T, {**valores, 'idioma': l}, {**bloques, 'cabeza': cab}, l)
 
         # La fecha de «última modificación» solo cambia si cambia la página
@@ -470,16 +500,16 @@ def construir(destino=None, hoy=None, borradores=False):
         for p in interiores:
             l, video = p['idioma'], p['tipo'] == 'video'
             url = f'{S["web"]}{p["ruta"]}/'
-            ctx = {'marcado': marcado, 'esc': esc, 'play': PLAY, 'referencias': referencias, 'actualizado': dia(p['actualizado'])}
+            ctx = {'marcado': marcado, 'esc': esc, 'play': PLAY, 'referencias': referencias, 'dia': dia, 'actualizado': dia(p['actualizado'])}
             if video:
-                ctx.update(tema=marcado(temas[p['tema']][l]), duracion=duracion(int(p['segundos'])), fecha=dia(p['fecha']),
+                ctx.update(relacionados=bloque_relacionados(p, S, V, T, l, propias), tema=marcado(temas[p['tema']][l]), duracion=duracion(int(p['segundos'])), fecha=dia(p['fecha']),
                            imagen=imagen(f'videos/{p["video"]}', [320, 640], '(max-width: 800px) 100vw, 760px', 640, 360, '', ' fetchpriority="high"'))
             cab = cabeza(S, l, css_pagina, f'{llano(p["titulo"])} | {S["marca"]}', p['descripcion'], url,
                          paginas.datos_estructurados(p, S['web'], url, S['persona']['nombre'], llano), [('video.js', js_video)] if video else [],
                          tipo='video.other' if video else 'article',
                          imagen_og=(f'{S["web"]}videos/{p["video"]}.jpg', 640, 360, llano(p['titulo'])) if video else None,
                          robots='noindex, nofollow' if borradores or p.get('buscadores') == 'no' else None,
-                         marcos='https://www.youtube-nocookie.com' if video else '')
+                         marcos='https://www.youtube-nocookie.com' if video else '', rss=rss)
             html_pagina = rellenar(molde, T, {**valores, 'idioma': l, 'ruta_idioma': RUTA[l]},
                                    {'cabeza': cab, 'simbolos': simbolos, 'play': PLAY, 'articulo': paginas.articulo(p, ctx), 'pie': pie}, l)
             escribir(destino / p['ruta'] / 'index.html', html_pagina)
@@ -487,7 +517,7 @@ def construir(destino=None, hoy=None, borradores=False):
     css404 = comprimir_css(pieza('error404.css'))
     escribir(destino / '404.html', rellenar(pieza('error404.html'), T, valores, {'css': css404, 'politica': politica(css404)}, 'es'))
     escribir(destino / 'sitemap.xml', mapa(S, fechas, [p for p in interiores if p.get('buscadores') != 'no']))
-    escribir(destino / 'llms.txt', resumen_ia(S, V, E))
+    escribir(destino / 'llms.txt', resumen_ia(S, V, E, propias))
     if borradores:
         escribir(destino / 'robots.txt', 'User-agent: *\nDisallow: /\n')
     else:

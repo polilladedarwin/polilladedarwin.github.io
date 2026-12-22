@@ -11,17 +11,23 @@ Cada archivo empieza con unas líneas «clave: valor», después una línea con 
   actualizado: 2026-12-21
   video: EV5StmyBZJk             (solo en los vídeos, igual que tema, fecha y segundos)
 
+Opcionales: publicado (fecha para el RSS), pie (texto del enlace en el pie de la web), buscadores: no.
+
 El texto admite: ## título, ### subtítulo, - listas, > citas, Término :: definición, **negrita**, *cursiva*
 y [enlaces](https://…). Dos apartados tienen formato propio:
 
   ## Capítulos      01:29 Estrategias reproductivas      (con [opinión] al final si toca)
-  ## Fuentes        - Autor (año). Título. Revista. doi:10.xxxx/yyyy
+  ## Fuentes del vídeo   - Autor (año). Título. Revista. doi:10.xxxx/yyyy
+
+En «Fuentes» va solo lo que cita el vídeo. Lo que se añade después, como una crítica posterior, se enlaza en el
+texto: [Autor (año)](https://doi.org/10.xxxx/yyyy). Las dos formas pasan por referencias.py.
 """
 import re
 
 ESTADOS = ('borrador', 'revisado', 'aprobado')
 PENDIENTE = re.compile(r'\[(?:por completar|completar|pendiente)[^\]]*\]', re.I)
 DOI = re.compile(r'\s*(?:doi:\s*|https://doi\.org/)(10\.\d{4,9}/[^\s]+?)\.?$')
+EN_TEXTO = re.compile(r'\]\(https://doi\.org/(10\.[^)\s]+)\)')
 AVISOS = {
     'correction': 'Tiene una corrección publicada', 'corrigendum': 'Tiene una corrección publicada', 'erratum': 'Tiene una errata publicada',
     'retraction': 'Artículo retirado por la revista: no debería usarse como prueba', 'withdrawal': 'Artículo retirado: no debería usarse como prueba',
@@ -80,7 +86,7 @@ def revisar(p, referencias, publicar):
             f.append(f'{n}: para publicar hace falta «revisado_por» y «revisado» (fecha)')
         if PENDIENTE.search(p['cuerpo'] + p['titulo'] + p['descripcion']):
             f.append(f'{n}: quedan partes marcadas como pendientes')
-        f += [f'{n}: la fuente doi:{d} no está comprobada. Ejecuta herramientas/referencias.py' for d in dois(p) if d not in referencias]
+        f += [f'{n}: la fuente doi:{d} no está comprobada. Ejecuta herramientas/referencias.py' for d in dois(p, todos=True) if d not in referencias]
     return f
 
 
@@ -104,8 +110,10 @@ def lineas_fuentes(p):
     return []
 
 
-def dois(p):
-    return [m[1] for m in map(DOI.search, lineas_fuentes(p)) if m]
+def dois(p, todos=False):
+    """Los DOI de la lista de fuentes. Con todos=True, también los enlazados dentro del texto."""
+    lista = [m[1] for m in map(DOI.search, lineas_fuentes(p)) if m]
+    return lista + EN_TEXTO.findall(p['cuerpo']) if todos else lista
 
 
 def bloques(texto, marcado):
@@ -133,6 +141,18 @@ def bloques(texto, marcado):
     return '\n'.join(salida)
 
 
+def resumen_fuentes(p, referencias, dia):
+    """Una línea que dice cuántas fuentes hay, cuántas llevan a su original y si alguna está corregida."""
+    n, con = len(lineas_fuentes(p)), [d for d in dois(p) if d in referencias]
+    t = f'{n} obras' if n > 1 else 'Una obra'
+    if con:
+        t += f'. {len(con)} enlazan al original, comprobadas el {dia(min(referencias[d]["comprobado"] for d in con))}'
+    avisos = sum(1 for d in con if referencias[d].get('avisos'))
+    if avisos:
+        t += '. Una tiene una corrección publicada: está señalada' if avisos == 1 else f'. {avisos} tienen correcciones publicadas: están señaladas'
+    return t + '.'
+
+
 def fuentes_html(p, referencias, marcado):
     salida = []
     for linea in lineas_fuentes(p):
@@ -145,7 +165,10 @@ def fuentes_html(p, referencias, marcado):
             enlace = f' <a href="https://doi.org/{a["doi"]}" target="_blank" rel="noopener">Ver ({a["anio"]})</a>' if a.get('doi') else ''
             avisos += f'<span class="alerta">{AVISOS.get(a["tipo"], "La revista ha publicado una actualización")}.{enlace}</span>'
         salida.append(f'<li>{marcado(DOI.sub("", linea))} <a href="https://doi.org/{m[1]}" target="_blank" rel="noopener">doi.org/{m[1]}</a>{avisos}</li>')
-    return '<ol class="fuentes">' + '\n'.join(salida) + '</ol>'
+    lista = '<ol class="fuentes">' + '\n'.join(salida) + '</ol>'
+    if len(salida) <= 6:
+        return lista
+    return f'<details class="mas"><summary>Ver las {len(salida)} fuentes</summary>{lista}</details>'
 
 
 def articulo(p, ctx):
@@ -157,10 +180,11 @@ def articulo(p, ctx):
     h.append(f'<nav class="migas" aria-label="Estás en">{migas}</nav>')
     h.append(f'<h1>{marcado(p["titulo"])}</h1>')
     if p['tipo'] == 'video':
-        h.append(f'<p class="datos">{ctx["tema"]} · {ctx["duracion"]} · Publicado el {ctx["fecha"]} · Página actualizada el {ctx["actualizado"]}</p>')
+        h.append(f'<p class="datos">{ctx["tema"]} · {ctx["duracion"]} · Vídeo del {ctx["fecha"]}</p>')
         h.append(f'<a class="reproductor" href="https://www.youtube.com/watch?v={p["video"]}" data-video="{p["video"]}" data-titulo="{ctx["esc"](p["titulo"])}">'
                  f'{ctx["imagen"]}{ctx["play"]}<span class="oculto">Reproducir el vídeo</span></a>')
-        h.append('<p class="datos">Al pulsar, el vídeo se carga desde YouTube (Google), que recibe datos de tu visita.</p>')
+        h.append('<p class="datos aviso-yt">Al pulsar, el vídeo se carga desde YouTube, que recibe datos de tu visita. '
+                 f'También puedes <a href="https://www.youtube.com/watch?v={p["video"]}" target="_blank" rel="noopener">abrirlo en YouTube</a>.</p>')
     else:
         h.append(f'<p class="datos">Actualizado el {ctx["actualizado"]}</p>')
     h.append('<div class="cuerpo">')
@@ -176,10 +200,15 @@ def articulo(p, ctx):
             previas = '\n\n'.join(b for b in re.split(r'\n\s*\n', texto) if not b.startswith('- '))
             if previas:
                 h.append(bloques(previas, marcado))
+            h.append(f'<p class="datos">{resumen_fuentes(p, ctx["referencias"], ctx["dia"])}</p>')
             h.append(fuentes_html(p, ctx['referencias'], marcado))
         elif texto:
             h.append(bloques(texto, marcado))
     h.append('</div>')
+    if p['tipo'] == 'video':
+        h.append(ctx['relacionados'])
+        firma = f'Revisado por {ctx["esc"](p["revisado_por"])} el {ctx["dia"](p["revisado"])}' if p.get('revisado') else f'Actualizado el {ctx["actualizado"]}, sin revisar todavía'
+        h.append(f'<p class="datos revision">{firma}. ¿Ves un error? <a href="/#contacto">Escríbeme</a>.</p>')
     return '\n'.join(h)
 
 
