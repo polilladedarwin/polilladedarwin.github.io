@@ -5,7 +5,7 @@ descripcion: Qué somos y qué es preferible: análisis científico de las relac
 idioma: es
 estado: aprobado
 actualizado: 2026-12-23
-revisado: 2026-12-22
+revisado: 2026-12-23
 revisado_por: Aleix Canamasas Font
 publicado: 2026-12-22
 video: EV5StmyBZJk

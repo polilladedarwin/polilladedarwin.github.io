@@ -5,7 +5,7 @@ descripcion: ¿Por qué hombres y mujeres no se reparten igual entre las áreas 
 idioma: es
 estado: aprobado
 actualizado: 2026-12-23
-revisado: 2026-12-22
+revisado: 2026-12-23
 revisado_por: Aleix Canamasas Font
 publicado: 2026-12-22
 video: LWLT_ArAmvY
