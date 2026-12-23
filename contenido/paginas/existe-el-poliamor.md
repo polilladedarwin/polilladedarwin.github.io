@@ -4,7 +4,7 @@ titulo: ¿Existe el poliamor? ¿Constructo social o biología?
 descripcion: Qué somos y qué es preferible: análisis científico de las relaciones entre hombres y mujeres, con capítulos y 29 fuentes.
 idioma: es
 estado: aprobado
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 revisado: 2026-12-22
 revisado_por: Aleix Canamasas Font
 publicado: 2026-12-22
@@ -16,6 +16,20 @@ tema: pareja
 ¿Qué es lo que somos? ¿Qué es lo preferible?
 
 Análisis científico de una de las preguntas más discutidas sobre las relaciones entre hombres y mujeres.
+
+## Datos clave
+
+### El **84 %** de 1.257 sociedades aceptaba la poliginia
+En ellas, un hombre podía tener varias esposas; en casi la mitad, solo de forma ocasional. Son datos del Atlas etnográfico.
+Fuente: Murdock (1967), en su [edición digital ampliada](https://d-place.org/parameters/EA009)
+
+### Ellas y ellos no buscan lo mismo
+De media, ellas valoran más los recursos de la pareja; ellos, la juventud y el atractivo. Se vio en 33 países y se repitió, con el mismo resultado, en 45.
+Fuente: [Buss (1989)](https://doi.org/10.1017/s0140525x00023992) y [Walter y otros (2020)](https://doi.org/10.1177/0956797620904154)
+
+### Vivir en pareja no es lo mismo que ser fiel
+Las pruebas de paternidad lo dejaron claro en los animales: muchos viven en pareja, pero la exclusividad sexual es mucho más rara.
+Fuente: [Solomon y Ophir (2020)](https://doi.org/10.3389/fevo.2020.00110)
 
 ## Capítulos
 

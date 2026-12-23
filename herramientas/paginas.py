@@ -14,10 +14,15 @@ Cada archivo empieza con unas líneas «clave: valor», después una línea con 
 Opcionales: publicado (fecha para el RSS), pie (texto del enlace en el pie de la web), buscadores: no.
 
 El texto admite: ## título, ### subtítulo, - listas, > citas, Término :: definición, **negrita**, *cursiva*
-y [enlaces](https://…). Dos apartados tienen formato propio:
+y [enlaces](https://…). Tres apartados tienen formato propio:
 
+  ## Datos clave    ### Titular del dato
+                    Una o dos frases.
+                    Fuente: [Autor (año)](https://doi.org/10.xxxx/yyyy)
   ## Capítulos      01:29 Estrategias reproductivas      (con [opinión] al final si toca)
   ## Fuentes del vídeo   - Autor (año). Título. Revista. doi:10.xxxx/yyyy
+
+Cada dato clave tiene que salir de una obra de «Fuentes del vídeo»; detrás puede ir otra que lo confirme.
 
 En «Fuentes» va solo lo que cita el vídeo. Lo que se añade después, como una crítica posterior, se enlaza en el
 texto: [Autor (año)](https://doi.org/10.xxxx/yyyy). Las dos formas pasan por referencias.py.
@@ -28,6 +33,7 @@ ESTADOS = ('borrador', 'revisado', 'aprobado')
 PENDIENTE = re.compile(r'\[(?:por completar|completar|pendiente)[^\]]*\]', re.I)
 DOI = re.compile(r'\s*(?:doi:\s*|https://doi\.org/)(10\.\d{4,9}/[^\s]+?)\.?$')
 EN_TEXTO = re.compile(r'\]\(https://doi\.org/(10\.[^)\s]+)\)')
+OBRA = re.compile(r'([A-ZÁÉÍÓÚÑ][^\s,()\[\]]+)[^()\[\]]*\((\d{4})\)')   # «Buss (1989)», «Su y otros (2009)»
 AVISOS = {
     'correction': 'Tiene una corrección publicada', 'corrigendum': 'Tiene una corrección publicada', 'erratum': 'Tiene una errata publicada',
     'retraction': 'Artículo retirado por la revista: no debería usarse como prueba', 'withdrawal': 'Artículo retirado: no debería usarse como prueba',
@@ -79,6 +85,14 @@ def revisar(p, referencias, publicar):
             if ts != sorted(set(ts)):
                 f.append(f'{n}: los capítulos están desordenados o repetidos')
             f += [f'{n}: el capítulo «{t} {x}» empieza después del final del vídeo' for t, x, _ in capitulos(p) if segundos(t) >= int(p['segundos'])]
+    if len(datos_clave(p)) > 3:
+        f.append(f'{n}: caben tres datos clave y hay {len(datos_clave(p))}')
+    for titular, texto, fuente in datos_clave(p):
+        obra = OBRA.search(fuente)
+        if not texto or '](https://' not in fuente:
+            f.append(f'{n}: el dato «{titular}» necesita una frase y una línea «Fuente:» con enlace')
+        elif not obra or not any(x.startswith(obra[1]) and f'({obra[2]})' in x for x in lineas_fuentes(p)):
+            f.append(f'{n}: el dato «{titular}» no sale de ninguna fuente del vídeo')
     if publicar:
         if p['estado'] != 'aprobado':
             f.append(f'{n}: está en contenido/paginas pero su estado es «{p["estado"]}». Solo se publica lo aprobado')
@@ -101,6 +115,23 @@ def capitulos(p):
         if titulo.lower().startswith('capítulos'):
             return [(m[1], m[2].strip(), m[3]) for m in re.finditer(r'(?m)^(\d{1,2}:\d{2}(?::\d{2})?)\s+(.+?)(?:\s+\[(opinión|debate|hipótesis)\])?$', texto)]
     return []
+
+
+def datos_clave(p):
+    """[(titular, texto, fuente)] del apartado «Datos clave»."""
+    for titulo, contenido in apartados(p):
+        if titulo.lower() == 'datos clave':
+            trozos, salida = re.split(r'(?m)^### +(.+)$', contenido), []
+            for titular, resto in zip(trozos[1::2], trozos[2::2]):
+                texto, _, fuente = resto.partition('\nFuente: ')
+                salida.append((titular.strip(), ' '.join(texto.split()), fuente.strip()))
+            return salida
+    return []
+
+
+def ficha_dato(titular, texto, fuente, marcado):
+    varias = len(re.findall(r'\b(?:19|20)\d\d\b', re.sub(r'\]\([^)\s]*\)', ']', fuente))) > 1   # cuenta los años, sin mirar las direcciones
+    return f'<li><h3>{marcado(titular)}</h3><p>{marcado(texto)}</p><p class="fuente">{"Fuentes" if varias else "Fuente"}: {marcado(fuente)}</p></li>'
 
 
 def lineas_fuentes(p):
@@ -199,6 +230,8 @@ def articulo(p, ctx):
                 f'<li><a href="https://www.youtube.com/watch?v={p["video"]}&amp;t={segundos(t)}s" data-t="{segundos(t)}"><span class="t">{t}</span><span class="n">{marcado(x)}</span>'
                 + (f'<span class="sello">{s}</span>' if s else '') + '</a></li>' for t, x, s in capitulos(p))
             h.append(f'<ol class="capitulos">{filas}</ol>')
+        elif titulo.lower() == 'datos clave':
+            h.append(f'<ul class="datos-clave">{"".join(ficha_dato(*d, marcado) for d in datos_clave(p))}</ul>')
         elif titulo.lower().startswith('fuentes'):
             previas = '\n\n'.join(b for b in re.split(r'\n\s*\n', texto) if not b.startswith('- '))
             if previas:

@@ -54,6 +54,7 @@ def marcado(t):
     t = re.sub(r'\[([^\]]+)\]\((https://[^)\s]*)\)', r'<a href="\2" target="_blank" rel="noopener">\1</a>', t)
     t = re.sub(r'\[([^\]]+)\]\(([#/][^)\s]*)\)', r'<a href="\2">\1</a>', t)
     t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
+    t = re.sub(r'(\d) %|(\ba\.) (?=C\.)', lambda m: f'{m[1]}\u00a0%' if m[1] else f'{m[2]}\u00a0', t)   # «84 %» y «a. C.» no se parten
     return re.sub(r'\*(.+?)\*', r'<em>\1</em>', t)
 
 

@@ -417,9 +417,14 @@ def _(c):
         ('una fuente sin comprobar', p(cuerpo='## Fuentes\n\n- Autor (2020). Título. doi:10.1234/abc'), 'no está comprobada'),
         ('una fuente sin comprobar dentro del texto', p(cuerpo='Lo discute [Autor (2020)](https://doi.org/10.1234/abc).'), 'no está comprobada'),
         ('una ruta con acentos', p(ruta='vídeos/x'), 'la ruta solo puede'),
+        ('un dato clave sin fuente', p(cuerpo='## Datos clave\n\n### El 84 %\nTexto.\n\n## Fuentes\n\n- Buss, D. M. (1989). Título.'), 'necesita una frase y una línea'),
+        ('un dato clave de una obra que el vídeo no cita', p(cuerpo='## Datos clave\n\n### El 84 %\nTexto.\nFuente: [Otro (1989)](https://x.org)\n\n## Fuentes\n\n- Buss, D. M. (1989). Título.'),
+         'no sale de ninguna fuente'),
+        ('más de tres datos clave', p(cuerpo='## Datos clave\n' + '\n### Dato\nTexto.\nFuente: [Buss (1989)](https://x.org)\n' * 4 + '\n## Fuentes\n\n- Buss, D. M. (1989). Título.'), 'caben tres'),
     ]
     f = [f'no detecta {n}' for n, x, busca in casos if not any(busca in y for y in paginas.revisar(x, {}, publicar=True))]
-    if paginas.revisar(p(), {}, publicar=True):
+    dato = '## Datos clave\n\n### El 84 %\nTexto.\nFuente: [Buss (1989)](https://x.org)\n\n## Fuentes\n\n- Buss, D. M. (1989). Título.'
+    if paginas.revisar(p(), {}, publicar=True) or paginas.revisar(p(cuerpo=dato), {}, publicar=True):
         f.append('rechaza una página correcta')
     if construir.marcado('<script>*a* **b** [c](javascript:1)') != '&lt;script&gt;<em>a</em> <strong>b</strong> [c](javascript:1)':
         f.append('el texto de contenido/ puede colar código en la página')

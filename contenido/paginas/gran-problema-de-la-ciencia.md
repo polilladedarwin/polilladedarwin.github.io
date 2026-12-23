@@ -4,7 +4,7 @@ titulo: El gran problema de la ciencia, resuelto
 descripcion: ¿Por qué hombres y mujeres no se reparten igual entre las áreas científicas? Intereses, variabilidad, estatus y diseño de la ciencia, con las fuentes del vídeo.
 idioma: es
 estado: aprobado
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 revisado: 2026-12-22
 revisado_por: Aleix Canamasas Font
 publicado: 2026-12-22
@@ -16,6 +16,20 @@ tema: naturaleza
 ¿Existe realmente una desigualdad inexplicable entre hombres y mujeres en la ciencia?
 
 Si el talento está distribuido de forma similar, si el acceso formal a la educación es comparable y si el rendimiento académico en matemáticas y ciencias no muestra diferencias sistemáticas importantes, ¿por qué no vemos una distribución idéntica en todas las áreas científicas?
+
+## Datos clave
+
+### Ellos prefieren trabajar con cosas; ellas, con personas
+Es una diferencia de media, y es grande. Sale de 47 cuestionarios de intereses y 503.188 personas.
+Fuente: [Su y otros (2009)](https://doi.org/10.1037/a0017364)
+
+### Los hombres varían más entre sí
+Del peso de casi 48.000 recién nacidos a las notas de más de 222.000 exámenes universitarios, ellos se reparten más hacia los extremos.
+Fuente: [Lehre y otros (2009)](https://doi.org/10.1002/dev.20358)
+
+### Tras el primer hijo se van el **43 %** de ellas y el **23 %** de ellos
+Dejan su empleo científico o técnico a tiempo completo. Estados Unidos, seguimiento de ocho años.
+Fuente: [Cech y Blair-Loy (2019)](https://doi.org/10.1073/pnas.1810862116)
 
 ## Qué analiza el vídeo
 

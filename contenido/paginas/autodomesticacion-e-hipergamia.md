@@ -4,7 +4,7 @@ titulo: Autodomesticación: ¿explicación científica de la hipergamia?
 descripcion: ¿Existen los machos alfa? ¿Hipergamia o hipogamia? Segunda parte del análisis sobre el estatus en humanos, con capítulos y 14 fuentes.
 idioma: es
 estado: aprobado
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 revisado: 2026-12-22
 revisado_por: Aleix Canamasas Font
 publicado: 2026-12-22
@@ -18,6 +18,20 @@ tema: pareja
 - ¿Hipergamia o hipogamia?
 
 Segunda parte del análisis sobre el estatus en humanos.
+
+## Datos clave
+
+### Los macacos pagan por mirar a los de arriba
+Los machos renuncian a parte de su zumo por ver la cara de un mono de alto rango. Para que miren a uno de bajo rango, hay que darles más.
+Fuente: [Deaner y otros (2005)](https://doi.org/10.1016/j.cub.2005.01.044) y, en hembras, [Watson y otros (2012)](https://doi.org/10.1007/s10071-011-0467-5)
+
+### Ellos buscan más estatus en sus amigos
+De un amigo de su mismo sexo, los hombres esperan más estatus y forma física; las mujeres, más intimidad y confidencias. Son datos de 8.825 personas.
+Fuente: [Hall (2011)](https://doi.org/10.1177/0265407510386192)
+
+### Los insultos también apuntan al estatus
+La mayoría de los que van contra hombres atacan su fuerza, su estatus o su sexualidad. Contra mujeres, su físico o su promiscuidad. Encuesta a 136 personas.
+Fuente: [Harrison y Hughes (2022)](https://doi.org/10.1037/ebs0000264)
 
 ## Capítulos
 

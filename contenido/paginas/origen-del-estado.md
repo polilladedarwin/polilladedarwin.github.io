@@ -4,7 +4,7 @@ titulo: ¿Origen del Estado? Nomadismo para una sociedad igualitaria
 descripcion: De los primeros humanos cooperadores a la creación del Estado: sistemas políticos, separación de poderes y libertad, con capítulos y fuentes.
 idioma: es
 estado: aprobado
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 revisado: 2026-12-22
 revisado_por: Aleix Canamasas Font
 publicado: 2026-12-22
@@ -19,6 +19,20 @@ En este breve repaso, desde los primeros humanos hasta la creación del Estado, 
 
 - ¿Hay democracia en tu país?
 - ¿Qué podemos hacer para conseguir libertad política?
+
+## Datos clave
+
+### Vivimos en sociedades de desconocidos
+Si todos tienen que conocerse, como los chimpancés, la sociedad no llega a 200 miembros. A nosotros nos bastan señas de grupo, como la lengua o los ritos.
+Fuente: Moffett (2021) y [su artículo de 2013](https://doi.org/10.1007/s12110-013-9170-3)
+
+### Pasaron más de **4.000 años** hasta el primer Estado
+Es la distancia entre los primeros cultivos y poblados fijos y los primeros Estados, hacia el 3100 a. C., entre el Tigris y el Éufrates.
+Fuente: [Scott (2017)](https://doi.org/10.2307/j.ctv1bvnfk9), p. 7
+
+### El Estado nació varias veces
+La lista clásica tiene seis cunas: Egipto, Mesopotamia, el valle del Indo, China, Mesoamérica y los Andes. Hommon añade la Polinesia: Hawái y Tonga.
+Fuente: [Hommon (2013)](https://doi.org/10.1093/acprof:oso/9780199916122.001.0001)
 
 ## Capítulos
 
@@ -49,5 +63,5 @@ Según un modelo muy extendido, antes de la agricultura fuimos nómadas e iguale
 - Liverani, M. (2006). Uruk: The first city. Equinox. doi:10.1558/isbn.9781845534875
 - Moffett, M. W. (2021). El enjambre humano: Cómo nuestras sociedades surgen, prosperan y caen. Debate.
 - Scarre, C. (ed.). (2013). The human past (3.ª ed.). Thames & Hudson.
-- Scott, J. C. (2017). Against the grain: A deep history of the earliest states. Yale University Press.
+- Scott, J. C. (2017). Against the grain: A deep history of the earliest states. Yale University Press. doi:10.2307/j.ctv1bvnfk9
 - Service, E. R. (1971). Primitive social organization: An evolutionary perspective. Random House.
